@@ -24,24 +24,21 @@ main{max-width:1320px}#leadinfo{display:flex;gap:8px 22px;flex-wrap:wrap;margin-
 @media(max-width:1050px){.equation{display:grid;grid-template-columns:1fr 16px 1fr 16px 1fr}.sign:nth-child(6){display:none}.part b{font-size:18px}}
 @media(max-width:680px){.equation{display:flex;flex-direction:column;gap:4px}.part{display:grid;grid-template-columns:1fr auto;gap:0 8px;padding:8px 12px;border-top:1px solid #ddd;border-left:5px solid var(--tone)}.part small{grid-row:2}.part b{grid-column:2;grid-row:1/3;align-self:center;max-width:43vw}.sign{display:none}.part:not(:first-child) b:before{content:'+ ';font-size:14px}.part.result b:before{content:'= '}.part.result{border:none}.part span{font-size:12px}.part b{font-size:16px}.part.result b{font-size:19px}}
 @media print{.part,.group{break-inside:avoid}*{print-color-adjust:exact}}
-</style><style>#conditions{display:grid;gap:16px}#conditions .card{padding:22px;margin:0}#conditions p{font-size:14px;line-height:1.65}#conditions h3{margin-top:20px}#conditions .line{flex-wrap:wrap}#conditions #leadExample,#conditions #payExample{background:#eef6f4;padding:14px;border-radius:8px}</style><style>.math{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;padding:10px 0;border-bottom:1px solid #dee3e5;font-size:13px;font-variant-numeric:tabular-nums}.math strong{color:#205d55}.math span{overflow-wrap:anywhere}.math b{font-weight:700}#levels td:nth-child(2){font-weight:700;color:#205d55}</style><style>@media(min-width:681px) and (max-width:1170px){.equation{display:grid;grid-template-columns:repeat(3,minmax(0,1fr) 14px) minmax(0,1fr)}.equation .sign:nth-child(6){display:block}.equation .sign:nth-child(8){display:none}.equation .part:last-child{grid-column:5/8}}@media(min-width:1171px){.equation{gap:6px}.part{padding:12px 9px}.part b,.part.result b{font-size:clamp(15px,1.36vw,19px)}}</style><div class="equation" id="equation" aria-label="Состав начисления"></div><nav role="tablist"><button id="tab-calc" role="tab" aria-selected="true">01 / Фактический расчёт</button><button id="tab-conditions" role="tab" aria-selected="false">02 / Условия мотивации</button></nav>
+</style><style>#conditions{display:grid;gap:16px}#conditions .card{padding:22px;margin:0}#conditions p{font-size:14px;line-height:1.65}#conditions h3{margin-top:20px}#conditions .line{flex-wrap:wrap}#conditions #payExample{background:#eef6f4;padding:14px;border-radius:8px}</style><style>.math{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;padding:10px 0;border-bottom:1px solid #dee3e5;font-size:13px;font-variant-numeric:tabular-nums}.math strong{color:#205d55}.math span{overflow-wrap:anywhere}.math b{font-weight:700}#levels td:nth-child(2){font-weight:700;color:#205d55}</style><style>@media(min-width:681px) and (max-width:1170px){.equation{display:grid;grid-template-columns:repeat(3,minmax(0,1fr) 14px) minmax(0,1fr)}.equation .sign:nth-child(6){display:block}.equation .sign:nth-child(8){display:none}.equation .part:last-child{grid-column:5/8}}@media(min-width:1171px){.equation{gap:6px}.part{padding:12px 9px}.part b,.part.result b{font-size:clamp(15px,1.36vw,19px)}}</style><div class="equation" id="equation" aria-label="Состав начисления"></div><nav role="tablist"><button id="tab-calc" role="tab" aria-selected="true">01 / Фактический расчёт</button><button id="tab-conditions" role="tab" aria-selected="false">02 / Условия мотивации</button></nav>
 <div class="layout"><div>
 <section id="calc" role="tabpanel">
-<div class="card"><div class="bandline"><h2>01 / Оклад и премия</h2><span class="amount" id="amt0"></span></div><div class="grid3"><label>Период<input id="period" type="month" value="2026-12"></label><label>Оклад, ₽<input id="salaryview" readonly value="51 800"></label><label>Премия по регламенту, ₽<input id="general" value="0"></label></div><p class="hint"><b>Премия по регламенту</b> — ваша доля ежемесячного фонда премий компании. Она зависит от финансового результата компании и вашего вклада. Введите сумму до НДФЛ, которую подтвердил отдел расчётов с персоналом. Если премию не начислили, оставьте 0. Бонусы из блоков 02–06 сюда не включайте.</p></div>
+<div class="card"><div class="bandline"><h2>01 / Оклад и премия</h2><span class="amount" id="amt0"></span></div><div class="grid3"><label>Период<input id="period" type="month" value="2026-12"></label><label>Оклад, ₽<input id="salaryview" readonly value="51 800"></label><label>Премия по регламенту, ₽<input id="general" value="0"></label></div><p class="hint"><b>Премия по регламенту</b> — ваша доля ежемесячного фонда премий компании. Она зависит от финансового результата компании и вашего вклада. Введите сумму до НДФЛ, которую подтвердил отдел расчётов с персоналом. Если премию не начислили, оставьте 0. Бонусы из блоков 02–05 сюда не включайте.</p></div>
 <div class="card"><div class="bandline"><h2>02 / План по лидам</h2><span class="amount" id="amt1"></span></div><p>Учитываем уникальные обращения, которые отдел продаж принял за месяц. У клиента подтверждена потребность, известны объём и сроки, согласован следующий шаг.</p><p>При выполнении плана по лидам ниже 50% премия за количество лидов равна нулю. От 50% до 100% платим пропорционально выполнению. При 110% и 120% плана ставка увеличивается на 10% и 20% соответственно.</p><div class="grid3"><label>План по лидам, шт.<input id="lp"></label><label>Факт, шт.<input id="lf"></label></div><div id="leadinfo" aria-live="polite"></div><div class="math" id="leadMath"></div></div>
-<div class="card"><div class="bandline"><h2>03 / Стоимость лида</h2><span class="amount" id="amt2"></span></div>
-<p>Затраты за месяц делим на количество лидов из блока 02. Премия зависит от выполнения плана по лидам и от того, насколько фактическая стоимость укладывается в план. При 100% плана по количеству и выше для этой премии К равен 1.</p>
-<div class="grid3"><label>Лиды из блока 02, шт.<output id="costCount" style="padding:10px;background:#f2f4f6;border-radius:6px;font-size:16px"></output></label><label>Затраты за месяц, ₽<input id="spend"></label><label>Плановая цена лида, ₽<input id="cpl"></label></div><p id="costInfo" style="background:#eaf4fa;color:#195574;padding:12px;border-radius:7px;font-weight:700"></p><div class="math" id="costMath"></div>
-</div><div class="card"><div class="bandline"><h2>04 / Конверсия из лида в оплату</h2><span class="amount" id="amt3"></span></div>
-<p>Из лидов в поле «Факт» блока 02 посчитайте тех, от кого до конца этого месяца поступила первая оплата. Каждый лид учитывайте один раз. Порог выплаты — 50% от плановой конверсии. Например, при плане 20% первая выплата полагается при конверсии 10%.</p>
-<div class="grid3"><label>Лиды из блока 02, шт.<output id="leadCount" style="padding:10px;background:#f2f4f6;border-radius:6px;font-size:16px"></output></label><label>План конверсии, %<input id="goal" placeholder="Например, 20"></label><label>Лиды с оплатой, шт.<input id="paid"></label></div>
-<p id="conv" aria-live="polite" style="background:#eef6f4;color:#19574f;padding:12px;border-radius:7px;font-weight:700"></p><div class="math" id="convMath"></div></div>
-<div class="card"><div class="bandline"><h2>05 / План продаж</h2><span class="amount" id="amt4"></span></div><div class="grid3"><label>План продаж, ₽<input id="sp"></label><label>Факт продаж, ₽<input id="sf"></label><label>Бонус за месяц, ₽<input id="bonus" value="37930"></label></div><p id="salesinfo"></p><div class="math" id="saleMath"></div><div class="hint">Ниже 50% плана бонус равен нулю. От 50% до 100% он растёт пропорционально выполнению. От 100% применяется К = 1, от 110% — К = 1,1, от 120% — К = 1,2.</div></div>
-<div class="card" id="quarter"><div class="bandline"><h2>06 / ROMI за квартал</h2><span class="amount" id="amt5"></span></div><p id="quartername"></p><p>При ROMI 0% выплачивается половина ставки. Дальше премия растёт пропорционально до полной ставки при достижении плана. При убытке премия равна нулю.</p><div class="grid3"><label>План ROMI, %<input id="romPlan" placeholder="Например, 100"></label><label>Затраты за квартал, ₽<input id="qs"></label><label>Маржинальный доход, ₽<input id="margin"></label></div><p id="qinfo" aria-live="polite"></p><div class="math" id="romMath"></div></div>
+<div class="card"><div class="bandline"><h2>03 / План по сделкам</h2><span class="amount" id="amt2"></span></div>
+<p>Один заключённый договор — одна сделка. Укажите число договоров по лидам продвижения, подписанных в этом месяце. Учитывайте и договоры по лидам прошлых месяцев. Количество новых лидов не влияет на эту премию.</p>
+<div class="grid3"><label>План сделок, шт.<input id="dealPlan"></label><label>Факт сделок, шт.<input id="deals"></label></div>
+<p id="dealInfo" aria-live="polite" style="background:#fff4e8;color:#834714;padding:12px;border-radius:7px;font-weight:700"></p><div class="math" id="dealMath"></div></div>
+<div class="card"><div class="bandline"><h2>04 / План продаж</h2><span class="amount" id="amt3"></span></div><div class="grid3"><label>План продаж, ₽<input id="sp"></label><label>Факт продаж, ₽<input id="sf"></label><label>Бонус за месяц, ₽<input id="bonus" value="37930"></label></div><p id="salesinfo"></p><div class="math" id="saleMath"></div><div class="hint">Ниже 50% плана бонус равен нулю. От 50% до 100% он растёт пропорционально выполнению. От 100% применяется К = 1, от 110% — К = 1,1, от 120% — К = 1,2.</div></div>
+<div class="card" id="romMonth"><div class="bandline"><h2>05 / ROMI за месяц</h2><span class="amount" id="amt4"></span></div><p>При ROMI 0% выплачивается половина ставки. Дальше премия растёт пропорционально до полной ставки при достижении плана. При убытке премия равна нулю.</p><div class="grid3"><label>План ROMI, %<input id="romPlan" placeholder="Например, 100"></label><label>Затраты за месяц, ₽<input id="qs"></label><label>Маржинальный доход за месяц, ₽<input id="margin"></label></div><p id="qinfo" aria-live="polite"></p><div class="math" id="romMath"></div></div>
 </section>
-<section id="conditions" hidden role="tabpanel"><div class="card"><h2>Из чего складывается доход</h2><p>Каждый месяц вы получаете оклад. К нему прибавляются премия по регламенту и выплаты за четыре показателя — количество лидов, стоимость лида, конверсию в оплату и продажи. В марте, июне, сентябре и декабре дополнительно учитываем результаты квартала. Ставки и начисления указаны до НДФЛ. В сводке показан средний месячный доход на руки при выполнении всех планов за год и выполнении плана ROMI на 100% в каждом квартале. Премия по регламенту начисляется сверх целевого дохода.</p><h3>Распределение премий при 100% плана</h3><p>Вес показывает долю показателя в общей сумме премий за выполнение плана. Для сравнения берём треть квартальной премии за ROMI. Оклад и премия по регламенту в расчёт весов не входят.</p><div id="weights"></div><h3>Ставки за выполнение плана, ₽</h3><div class="grid3"><label>Оклад за месяц<input id="salary" value="51800" readonly></label><label>За план по лидам, ₽ в месяц<input id="lrate" value="113789"></label><label>За стоимость лида в месяц<input id="crate" value="56895"></label><label>Конверсия в оплату за месяц<input id="arate" value="94824"></label><label>Бонус за продажи в месяц<output id="saleRate" style="padding:10px;background:#f2f4f6;border-radius:6px;font-size:16px"></output></label><label>ROMI за квартал<input id="rrate" value="227578.75"></label></div><p>Ставка — сумма премии при полном выполнении условия. Размер бонуса за продажи укажите в блоке 05 на вкладке расчёта.</p></div>
+<section id="conditions" hidden role="tabpanel"><div class="card"><h2>Из чего складывается доход</h2><p>Каждый месяц вы получаете оклад. К нему прибавляются премия по регламенту и выплаты за четыре показателя — количество лидов, число заключённых договоров, объём продаж в рублях и ROMI за месяц. Ставки и начисления указаны до НДФЛ. В сводке показан средний месячный доход на руки при выполнении всех четырёх планов на 100% каждый месяц. Премия по регламенту начисляется сверх целевого дохода.</p><h3>Распределение премий при 100% плана</h3><p>Вес показывает долю показателя в общей сумме премий за выполнение плана. Оклад и премия по регламенту в расчёт весов не входят.</p><div id="weights"></div><h3>Ставки за выполнение плана, ₽</h3><div class="grid3"><label>Оклад за месяц<input id="salary" value="51800" readonly></label><label>За план по лидам, ₽ в месяц<input id="lrate" value="189648.5"></label><label>За сделки в месяц<input id="arate" value="75859.5"></label><label>Бонус за продажи в месяц<output id="saleRate" style="padding:10px;background:#f2f4f6;border-radius:6px;font-size:16px"></output></label><label>ROMI за месяц<input id="rrate" value="75859.58"></label></div><p>Ставка — сумма премии при полном выполнении условия. Размер бонуса за продажи укажите в блоке 04 на вкладке расчёта.</p></div>
 <div class="card group" style="--tone:#287c75"><h2>Коэффициент выполнения плана</h2>
-<p><b>Премия = ставка × коэффициент выполнения плана (К).</b> Для количества лидов, конверсии и продаж рассчитываем свой коэффициент. Делим факт на план и применяем пороги до округления.</p>
+<p><b>Премия = ставка × коэффициент выполнения плана (К).</b> Для количества лидов, сделок и продаж в рублях рассчитываем свой коэффициент. Делим факт на план и применяем пороги до округления.</p>
 <div class="line">Ниже 50%<b>К = 0</b></div>
 <div class="line">50% ≤ выполнение &lt; 100%<b>К = факт / план</b></div>
 <div class="line">100% ≤ выполнение &lt; 110%<b>К = 1</b></div>
@@ -49,9 +46,8 @@ main{max-width:1320px}#leadinfo{display:flex;gap:8px 22px;flex-wrap:wrap;margin-
 <div class="line">120% и выше<b>К = 1,2</b></div>
 <p>Нижняя граница каждой ступени включена. При 109% платим 100% ставки, при 110% — 110%, при 120% и выше — 120%. Надбавка уже входит в коэффициент.</p>
 <p id="factorExample"></p>
-<p>За цену лида умножаем ставку на К по количеству лидов (не более 1) и на коэффициент цены по шкале ниже. При перевыполнении плана по лидам надбавка за количество начисляется только в блоке 02. Для оклада, премии по регламенту и ROMI эта шкала не применяется.</p>
 <h3>Сколько начислят при разных результатах</h3>
-<p>Примеры в рублях до НДФЛ. В каждой строке все три плана выполнены на указанный процент, цена лида в пределах плана. В столбце «К» указан коэффициент для количества лидов, конверсии и продаж. В столбце «К для цены» он ограничен единицей. Оклад, премия по регламенту и квартальный ROMI рассчитываются отдельно.</p>
+<p>Примеры в рублях до НДФЛ. В каждой строке все четыре плана выполнены на указанный процент. В столбце «К» указан коэффициент для количества лидов, сделок и продаж в рублях. Для ROMI действует шкала из блока 05. В итог входят только премии за показатели, без оклада и премии по регламенту.</p>
 <style>#conditions .tablewrap{overflow-x:auto}#levels td{white-space:nowrap}#conditions table :is(td,th){text-align:right;padding:9px 6px}#levels tr:last-child{background:#f2f84c;font-weight:700}</style><style>
 #conditions,#conditions .card{min-width:0}#conditions .card{container-type:inline-size}
 #levels tr:nth-child(7){background:#e7f4f1;font-weight:bold}
@@ -63,7 +59,7 @@ main{max-width:1320px}#leadinfo{display:flex;gap:8px 22px;flex-wrap:wrap;margin-
 #levels td:last-child{font-weight:bold}
 }
 @media print{.layout{display:block}#conditions .card{break-inside:auto;container-type:normal}#conditions tr{break-inside:avoid}}
-</style><div class="tablewrap"><table><thead><tr><th>Выполнение</th><th>К</th><th>К для цены</th><th>Лиды</th><th>Цена лида</th><th>Конверсия</th><th>Продажи</th><th>Итого</th></tr></thead><tbody id="levels"></tbody></table></div></div>
+</style><div class="tablewrap"><table><thead><tr><th>Выполнение</th><th>К</th><th>Лиды</th><th>Сделки</th><th>Продажи</th><th>ROMI</th><th>Итого</th></tr></thead><tbody id="levels"></tbody></table></div></div>
 <div class="card group" style="--tone:#343b45"><h2>01 / Оклад и общая премия</h2>
 <p><b>Оклад — 51 800 ₽ за полный месяц.</b> Он не зависит от количества лидов и объёма продаж.</p>
 <h3>Премия в соответствии с Регламентом «Система начисления и распределения премий»</h3><p>Это ваша доля в фонде премий компании. Она начисляется сверх целевого дохода. Укажите её один раз в блоке 01 за расчётный месяц.</p><p> Компания ежемесячно направляет в этот фонд часть скорректированного валового дохода. Это деньги, которые остаются после отчислений в фонды валового дохода и маржи. Убыток уменьшает сумму, доступную для распределения в следующем месяце.</p>
@@ -73,17 +69,15 @@ main{max-width:1320px}#leadinfo{display:flex;gap:8px 22px;flex-wrap:wrap;margin-
 <div class="card group" style="--tone:#287c75"><h2>02 / План по лидам</h2>
 <p>Лид — обращение потенциального клиента. Засчитывайте его один раз, когда продажи приняли запрос с подтверждённой потребностью, оценкой объёма, сроками и следующим шагом.</p>
 <h3>Премия за выполнение плана</h3><p>Разделите факт на план за месяц. При выполнении менее 50% премии за лиды нет. Умножьте ставку на К по шкале выше. При 120 лидах из 100 плановых К равен 1,2.</p>
-</div><div class="card group" style="--tone:#2279a3"><h2>03 / Стоимость лида</h2><p>Разделите затраты на привлечение за месяц на число принятых лидов. Сравните цену с планом по шкале ниже. Если привлечено меньше половины планового количества лидов, премия за цену равна нулю. Иначе умножьте ставку на К по количеству лидов (максимум 1) и на процент по шкале цены.</p>
-<div class="line">Цена в пределах плана<b>100%</b></div><div class="line">Превышение до 10% включительно<b>75%</b></div><div class="line">Превышение свыше 10% и до 20% включительно<b>50%</b></div><div class="line">Превышение более 20%<b>0%</b></div>
-<p id="leadExample"></p><p>Если нет принятых лидов, выплаты за количество, стоимость и конверсию равны нулю. Для расчёта нужен положительный план.</p></div>
-<div class="card group" style="--tone:#a45b25"><h2>04 / Конверсия из лида в оплату</h2><p>Разделите число лидов с первой оплатой на число квалифицированных лидов, принятых в этом же месяце. Умножьте на 100%. Повторные платежи и оплаты по лидам прошлых месяцев в эту долю не входят.</p>
-<p>Ниже 50% плановой конверсии премия равна нулю. Умножьте ставку на К по плану конверсии. При плане 20% конверсия 22% даёт К = 1,1, а 24% — К = 1,2. При отсутствии лидов или оплат выплата равна нулю. План задаётся в процентах от 0,01 до 100.</p><p id="convExample"></p></div>
-<div class="card group" style="--tone:#4568a6"><h2>05 / Бонус за продажи</h2><p>Сравните фактические продажи с планом в рублях за тот же месяц. Ниже 50% плана выплаты нет. При выполнении от 50% до 100% бонус начисляется пропорционально. С 100% вы получаете полную ставку, с 110% — надбавку 10%, со 120% — надбавку 20%.</p><p id="salesExample"></p></div>
-<div class="card group" style="--tone:#805999"><h2>06 / Квартальная премия за ROMI</h2><p>В последнем месяце квартала внесите данные за все три месяца.</p><h3>Окупаемость продвижения (ROMI)</h3><p>Из маржинального дохода по привлечённым заказам вычтите расходы на продвижение. Разделите разницу на эти расходы и умножьте на 100%. Доход и затраты берите по одним и тем же кампаниям. Введите маржинальный доход до вычета расходов на продвижение.</p>
+</div>
+<div class="card group" style="--tone:#a45b25"><h2>03 / План по сделкам</h2><p>Считайте уникальные договоры по лидам продвижения по дате заключения. Один подписанный договор даёт одну сделку независимо от количества платежей. Повторно тот же договор не учитывайте.</p>
+<p>Разделите число сделок за месяц на план сделок в штуках. Умножьте ставку на коэффициент по общей шкале. Если при том же количестве договоров вы привлекли больше лидов, премия за сделки сохранится.</p><p id="dealExample"></p></div>
+<div class="card group" style="--tone:#4568a6"><h2>04 / Бонус за продажи</h2><p>Сравните фактические продажи с планом в рублях за тот же месяц. Ниже 50% плана выплаты нет. При выполнении от 50% до 100% бонус начисляется пропорционально. С 100% вы получаете полную ставку, с 110% — надбавку 10%, со 120% — надбавку 20%.</p><p id="salesExample"></p></div>
+<div class="card group" style="--tone:#805999"><h2>05 / Ежемесячная премия за ROMI</h2><p>Каждый месяц задайте план ROMI и укажите доход и затраты только за выбранный месяц. Премия входит в начисление за этот же месяц.</p><h3>Окупаемость продвижения (ROMI)</h3><p>Из маржинального дохода по привлечённым заказам вычтите расходы на продвижение. Разделите разницу на эти расходы и умножьте на 100%. Доход и затраты берите по одним и тем же кампаниям. Введите маржинальный доход до вычета расходов на продвижение.</p>
 <p>Например, при доходе 450 000 ₽ и затратах 300 000 ₽ окупаемость составляет 50%. При плане 100% это половина пути от безубыточности до цели. Премия составит 75% ставки.</p>
-<h3>Как рассчитать квартальную премию</h3>
+<h3>Как рассчитать ежемесячную премию</h3>
 <p>Укажите план ROMI больше нуля. При отрицательном ROMI премия равна нулю. Когда маржинальный доход равен затратам на продвижение, ROMI равен 0% и вы получаете 50% ставки. Если затрат нет, ROMI не определён и расчёт итоговой суммы приостанавливается.</p>
-<p><b>От нуля до плана К = 0,5 + 0,5 × фактический ROMI / плановый ROMI.</b> Умножьте квартальную ставку на К. Порог 50% для ежемесячных показателей здесь не применяется.</p>
+<p><b>От нуля до плана К = 0,5 + 0,5 × фактический ROMI / плановый ROMI.</b> Умножьте ежемесячную ставку на К. Порог 50% для лидов, сделок и продаж здесь не применяется.</p>
 <div class="line">От 100% до 110% плана<b>К = 1</b></div><div class="line">От 110% до 120% плана<b>К = 1,1</b></div><div class="line">От 120% плана<b>К = 1,2</b></div>
 <p>Каждая ступень начинается с указанной нижней границы. Коэффициент рассчитывается без промежуточного округления.</p>
 <h3 id="romTitle"></h3><div id="romScale"></div></div>
@@ -94,16 +88,15 @@ main{max-width:1320px}#leadinfo{display:flex;gap:8px 22px;flex-wrap:wrap;margin-
 <script>
 const $=id=>document.getElementById(id), inputs=[...document.querySelectorAll('input:not(#salaryview)')], ids=inputs.map(e=>e.id),fmt=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:2}),rub=n=>n==null?'—':fmt(n)+' ₽',rnd=x=>Math.round(x*100)/100
 $('romPlan').setAttribute('aria-label','План ROMI, %')
-const initial={period:'2026-12',salary:51800,general:0,bonus:37930,lrate:113789,crate:56895,arate:94824,rrate:227578.75}
-for(const el of inputs)if(el.id!=='period'){el.type='number';el.min=el.id==='margin'?-1e12:0;el.max=1e12;el.step=['lp','lf','paid'].includes(el.id)?1:0.01;if(['lp','sp','cpl','goal'].includes(el.id))el.min=el.step;if(el.id==='goal')el.max=100}
+const initial={period:'2026-12',salary:51800,general:0,bonus:37930,lrate:189648.5,arate:75859.5,rrate:75859.58}
+for(const el of inputs)if(el.id!=='period'){el.type='number';el.min=el.id==='margin'?-1e12:0;el.max=1e12;el.step=['lp','lf','deals','dealPlan'].includes(el.id)?1:0.01;if(['lp','sp','dealPlan'].includes(el.id))el.min=el.step;}
 $('romPlan').min='0.01'
 function tab(id){for(let t of ['calc','conditions']){$(t).hidden=t!==id;$('tab-'+t).setAttribute('aria-selected',t===id)}}
 for(let t of ['calc','conditions'])$('tab-'+t).onclick=()=>tab(t)
 function update(){
 let v={},ok=(...a)=>a.every(x=>v[x]!=null)
 for(let el of inputs)v[el.id]=el.value!==''&&el.validity.valid?el.valueAsNumber:null
-let p=$('period').value,m=Number(p.slice(-2)),q=m>0&&m%3===0
-$('quarter').hidden=!q;$('quartername').textContent='Итоги за '+m/3+' квартал '+p.slice(0,4)+' года'
+const p=$('period').value
 const cents=x=>BigInt(Math.round(x*100))
 const factor=(n,d)=>d===0n||2n*n<d?[0n,1n]:5n*n>=6n*d?[6n,5n]:10n*n>=11n*d?[11n,10n]:n>=d?[1n,1n]:[n,d]
 const mul=(rate,f,c=1)=>{
@@ -112,46 +105,38 @@ const mul=(rate,f,c=1)=>{
  return Number((2n*num+den)/(2n*den))/100
 }
 const display=f=>!f?'—':(f[0]*10000n%f[1]===0n?(Number(f[0])/Number(f[1])).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:4}):f[0]+' / '+f[1])
-function math(id,title,rate,f,amount,c){
- const label=title+' · К = '+display(f)+(c!==undefined?' · К цены = '+(c==null?'—':fmt(c)):'')
+function math(id,title,rate,f,amount){
+ const label=title+' · К = '+display(f)
  const term=f&&f[0]*10000n%f[1]!==0n?'('+display(f)+')':display(f)
- $(id).innerHTML='<strong>'+label+'</strong><span>'+rub(rate)+' × '+term+(c!==undefined?' × '+(c==null?'—':fmt(c)):'')+' = <b>'+rub(amount)+'</b></span>'
+ $(id).innerHTML='<strong>'+label+'</strong><span>'+rub(rate)+' × '+term+' = <b>'+rub(amount)+'</b></span>'
 }
 const showPct=x=>x<.5&&x>=.49995?'<50%':x<1&&x>=.99995?'<100%':x<1.1&&x>=1.09995?'<110%':x<1.2&&x>=1.19995?'<120%':fmt(100*x)+'%'
 const share=x=>x<.5?'ниже порога':x>=1.2?'120% ставки':x>=1.1?'110% ставки':x>=1?'полная ставка':showPct(x)+' ставки'
-const capped=f=>f&&f[0]>f[1]?[1n,1n]:f
 const k=ok('lf','lp')?factor(BigInt(v.lf),BigInt(v.lp)):null
+const romFactor=(n,d)=>n<0n?[0n,1n]:n>=d?factor(n,d):[d+n,2n*d]
 $('levels').innerHTML=[49,50,60,70,80,90,100,110,120].map(n=>{
 const exampleK=factor(BigInt(n),100n)
-const vals=['lrate','crate','arate','bonus'].map(id=>mul(v[id],id==='crate'?capped(exampleK):exampleK))
-return '<tr><td>'+n+'%</td><td>'+display(exampleK)+'</td><td>'+display(capped(exampleK))+'</td>'+[...vals,vals.includes(null)?null:rnd(vals.reduce((a,b)=>a+b,0))].map(x=>'<td>'+(x==null?'—':fmt(x))+'</td>').join('')+'</tr>'}).join('')
-let scale=(cost,count,plan)=>{let a=BigInt(Math.round(cost*100))*10n,b=BigInt(count)*BigInt(Math.round(plan*100));return !count?0:a<=10n*b?1:a<=11n*b?.75:a<=12n*b?.5:0}
+const vals=['lrate','arate','bonus'].map(id=>mul(v[id],exampleK))
+vals.push(mul(v.rrate,romFactor(BigInt(n),100n)))
+return '<tr><td>'+n+'%</td><td>'+display(exampleK)+'</td>'+[...vals,vals.includes(null)?null:rnd(vals.reduce((a,b)=>a+b,0))].map(x=>'<td>'+(x==null?'—':fmt(x))+'</td>').join('')+'</tr>'}).join('')
 document.querySelectorAll('#levels tr').forEach(row=>Array.from(row.cells).forEach((cell,i)=>cell.dataset.title=$('levels').closest('table').tHead.rows[0].cells[i].textContent))
-const costK=ok('lf','spend','cpl')?scale(v.spend,v.lf,v.cpl):null
-const leads=mul(v.lrate,k),price=mul(v.crate,capped(k),costK)
+const leads=mul(v.lrate,k)
 const salesK=ok('sf','sp')?factor(cents(v.sf),cents(v.sp)):null
 const sales=salesK?.[0]===0n&&$('bonus').value===''?0:mul(v.bonus,salesK)
 math('leadMath','Лиды',v.lrate,k,leads)
-math('costMath','Цена лида',v.crate,capped(k),price,costK)
 math('saleMath','Продажи',v.bonus,salesK,sales)
-const actualCost=ok('lf','spend')&&v.lf?rub(v.spend/v.lf):'—'
-$('costInfo').textContent='План · '+rub(v.cpl)+'   /   Факт · '+actualCost
-$('costCount').textContent=$('leadCount').textContent=ok('lf')?fmt(v.lf):'—'
-const validPaid=ok('lf','paid')&&v.paid<=v.lf
-const cv=validPaid&&v.lf?100*v.paid/v.lf:null
-const conversionRatio=validPaid&&ok('goal')?(v.lf?v.paid*10000/(v.lf*Math.round(v.goal*100)):0):null
-const convK=conversionRatio==null?null:factor(BigInt(v.paid)*10000n,BigInt(v.lf)*cents(v.goal))
-const payout=mul(v.arate,convK)
-math('convMath','Конверсия',v.arate,convK,payout)
-$('conv').textContent=ok('lf','paid')&&!validPaid?'Число лидов с оплатой не может превышать факт по лидам.':!ok('goal')?'Укажите план от 0,01 до 100%.':!validPaid?'Укажите факт по лидам и целое число лидов с оплатой.':'Факт · '+(cv==null?'нет лидов':fmt(cv)+'%')+'   /   План · '+fmt(v.goal)+'%   /   '+share(conversionRatio)
-$('convExample').textContent=ok('arate')?'Пример. Из 100 лидов оплатили 15. Факт — 15% при плане 20%. Выполнение — 75%, премия — '+rub(mul(v.arate,[3n,4n]))+'. При 20 оплатах премия составит '+rub(v.arate)+'.':'Проверьте ставку за конверсию.'
-const romFactor=(n,d)=>n<0n?[0n,1n]:n>=d?factor(n,d):[d+n,2n*d]
+const dealK=ok('dealPlan','deals')?factor(BigInt(v.deals),BigInt(v.dealPlan)):null
+const payout=mul(v.arate,dealK)
+math('dealMath','Сделки',v.arate,dealK,payout)
+$('dealInfo').textContent=dealK?'План · '+fmt(v.dealPlan)+'   /   Факт · '+fmt(v.deals)+'   /   Выполнение · '+showPct(v.deals/v.dealPlan):'Укажите план от одной сделки и фактическое количество заключённых договоров целым числом от нуля.'
+$('dealExample').textContent=ok('arate')?'Пример. При плане 20 договоров за 15 сделок вы получите '+rub(mul(v.arate,[3n,4n]))+', за 20 — '+rub(v.arate)+', за 24 и более — '+rub(mul(v.arate,[6n,5n]))+'.':'Проверьте ставку за сделки.'
+
 const hasCosts=ok('qs','margin')&&v.qs>0
 const delta=hasCosts?cents(v.margin)-cents(v.qs):null
 const num=hasCosts?delta*10000n:null
 const den=hasCosts&&ok('romPlan')?cents(v.qs)*cents(v.romPlan):null
 const rk=den?romFactor(num,den):null
-const rom=q?mul(v.rrate,rk):0
+const rom=mul(v.rrate,rk)
 const demoPlan=v.romPlan??100
 $('romTitle').textContent='Пример при плане ROMI '+fmt(demoPlan)+'%'
 $('romScale').innerHTML=[-10,0,25,50,75,100,110,120].map(i=>{
@@ -159,18 +144,18 @@ $('romScale').innerHTML=[-10,0,25,50,75,100,110,120].map(i=>{
  return '<div class="line"><span>ROMI '+(demoPlan*i/100).toLocaleString('ru-RU',{maximumFractionDigits:4})+'% · К = '+display(cf)+'</span><b>'+rub(mul(v.rrate,cf))+'</b></div>'
 }).join('')
 const coeff=rk?Number(rk[0])/Number(rk[1]):null
-$('romMath').textContent='Квартальная премия · '+rub(v.rrate)+' × '+(rk?(rk[0]*10000n%rk[1]?coeff.toLocaleString('ru-RU',{maximumFractionDigits:6})+'…':display(rk)):'—')+' = '+rub(rom)
+$('romMath').textContent='Ежемесячная премия · '+rub(v.rrate)+' × '+(rk?(rk[0]*10000n%rk[1]?coeff.toLocaleString('ru-RU',{maximumFractionDigits:6})+'…':display(rk)):'—')+' = '+rub(rom)
 
 const pct=k==null?'—':showPct(v.lf/v.lp)
 $('leadinfo').replaceChildren(...[['План',ok('lp')?fmt(v.lp):'—'],['Факт',ok('lf')?fmt(v.lf):'—'],['Выполнение',k?.[0]===0n?pct+' · ниже порога':pct]].map(([a,b])=>{let el=document.createElement('span'),bold=document.createElement('b');bold.textContent=b;el.append(a+' ',bold);return el}))
 $('salesinfo').textContent=ok('sp','sf')?(v.sf>=v.sp?'План выполнен':'До плана '+rub(v.sp-v.sf))+' · '+showPct(v.sf/v.sp)+' · '+share(v.sf/v.sp):'Введите план и факт продаж.'
 const showRom=x=>x!==0&&Math.abs(x)<.005?(x<0?'ниже 0%':'выше 0%'):fmt(x)+'%'
-$('qinfo').textContent=v.qs===0?'При нулевых затратах ROMI не определён.':!hasCosts?'Введите доход и затраты за квартал.':'Факт ROMI · '+showRom(Number(delta)*100/Number(cents(v.qs)))+(rk?'   /   Выполнение плана · '+(num<0n?showRom(Number(num)/Number(den)*100):showPct(Number(num)/Number(den))):'   /   Укажите положительный план ROMI.')
-let rows=[['Оклад',v.salary],['Премия по регламенту',v.general],['Выполнение плана',leads],['Цена лида',price],['План продаж',sales]]
-if(q)rows.push(['ROMI',rom])
-const groups=[rows.slice(0,2),[rows[2]],[rows[3]],[["Конверсия в оплату",payout]],[rows[4]],rows.slice(5)]
-const titles=['Оклад и премия','План по лидам','Стоимость лида','Конверсия в оплату','План продаж','ROMI'],tones=["#343b45","#287c75","#2279a3","#a45b25","#4568a6","#805999"]
-const captions=['По регламенту',k==null?'Количество за месяц':fmt(v.lf)+' из '+fmt(v.lp)+' · '+pct,'Факт · '+actualCost,cv==null?'За месяц':fmt(cv)+'% за месяц','Бонус за месяц',q?'За квартал':'В конце квартала']
+$('qinfo').textContent=v.qs===0?'При нулевых затратах ROMI не определён.':!hasCosts?'Введите доход и затраты за месяц.':'Факт ROMI · '+showRom(Number(delta)*100/Number(cents(v.qs)))+(rk?'   /   Выполнение плана · '+(num<0n?showRom(Number(num)/Number(den)*100):showPct(Number(num)/Number(den))):'   /   Укажите положительный план ROMI.')
+let rows=[['Оклад',v.salary],['Премия по регламенту',v.general],['Выполнение плана',leads],['План продаж',sales]]
+rows.push(['ROMI',rom])
+const groups=[rows.slice(0,2),[rows[2]],[["План по сделкам",payout]],[rows[3]],rows.slice(4)]
+const titles=['Оклад и премия','План по лидам','План по сделкам','План продаж','ROMI'],tones=["#343b45","#287c75","#a45b25","#4568a6","#805999"]
+const captions=['По регламенту',k==null?'Количество за месяц':fmt(v.lf)+' из '+fmt(v.lp)+' · '+pct,dealK?fmt(v.deals)+' из '+fmt(v.dealPlan)+' шт.':'Договоры за месяц','Бонус за месяц','За месяц']
 const sums=groups.map(g=>g.every(x=>x[1]!=null)?rnd(g.reduce((t,x)=>t+x[1],0)):null)
 const ready=p&&sums.every(n=>n!=null),total=ready?rnd(sums.reduce((a,b)=>a+b,0)):null
 const date=p?new Date(p+'-01T12:00:00').toLocaleDateString('ru',{month:'long',year:'numeric'}):'Укажите месяц'
@@ -181,25 +166,23 @@ return '<div class="part" style="--tone:'+tones[i]+'"><span>'+titles[i]+'</span>
 $('details').innerHTML='<h2>Начисления за '+date+'</h2>'+groups.map((g,i)=>!g.length?'':'<div class="breakdown" style="--tone:'+tones[i]+'"><strong>0'+(i+1)+' / '+titles[i]+'<b>'+rub(sums[i])+'</b></strong>'+(g.length>1?g.map(([a,b])=>'<div class="line">'+a+'<b>'+rub(b)+'</b></div>').join(''):'')+'</div>').join('')+'<div class="sumrow" aria-live="polite">Итого до НДФЛ<b>'+rub(total)+'</b></div>'
 $('saleRate').textContent=rub(v.bonus)
 const award=n=>rub(mul(v.bonus,factor(BigInt(n),100n)))
-$('factorExample').textContent=ok('bonus')?'При выполнении плана продаж на 80% коэффициент равен 0,8. Бонус составит '+rub(v.bonus)+' × 0,8 = '+award(80)+'.':'Для расчёта примеров укажите ставку продаж в блоке 05.'
-$('salesExample').textContent=ok('bonus')?'Пример при плане 2 000 000 ₽ и ставке '+rub(v.bonus)+'. При продажах на 990 000 ₽ премия равна нулю, на 1 000 000 ₽ — '+award(50)+', на 1 500 000 ₽ — '+award(75)+', на 2 000 000 ₽ — '+award(100)+', на 2 200 000 ₽ — '+award(110)+', на 2 400 000 ₽ — '+award(120)+'.':'Укажите ставку продаж в блоке 05.'
-const fixedPlan=ok('salary','lrate','crate','arate')?rnd(v.salary+v.lrate+v.crate+v.arate):null
-const extra=v.rrate
-$('leadExample').textContent=ok('lrate','crate')?'Пример. Из 100 плановых лидов продажи приняли 80. На привлечение потратили 88 000 ₽. Цена лида составила 1 100 ₽ при плане 1 000 ₽. Превышение ровно 10%, поэтому по шкале берём 75%. За количество вы получите '+rub(mul(v.lrate,[4n,5n]))+' (80% ставки), за цену — '+rub(mul(v.crate,[4n,5n],.75))+' (80% × 75% ставки). Вместе — '+rub(mul(v.lrate,[4n,5n])+mul(v.crate,[4n,5n],.75))+'.':'Проверьте ставки за лиды.'
-$('payExample').textContent=fixedPlan!=null&&extra!=null&&ok('bonus')?'Пример при выполнении всех планов на 100%, стоимости лида в пределах плана и выполнении плана ROMI на 100%. Общая премия в примере равна 0 ₽, бонус за продажи — '+rub(v.bonus)+'. За каждый из первых двух месяцев начислят '+rub(fixedPlan+v.bonus)+'. В третьем месяце прибавится премия за ROMI в размере '+rub(extra)+'. В этом месяце вы получите '+rub(fixedPlan+v.bonus+extra)+' до НДФЛ. Всего за квартал — '+rub(3*(fixedPlan+v.bonus)+extra)+'.':'Проверьте ставки.'
+$('factorExample').textContent=ok('bonus')?'При выполнении плана продаж на 80% коэффициент равен 0,8. Бонус составит '+rub(v.bonus)+' × 0,8 = '+award(80)+'.':'Для расчёта примеров укажите ставку продаж в блоке 04.'
+$('salesExample').textContent=ok('bonus')?'Пример при плане 2 000 000 ₽ и ставке '+rub(v.bonus)+'. При продажах на 990 000 ₽ премия равна нулю, на 1 000 000 ₽ — '+award(50)+', на 1 500 000 ₽ — '+award(75)+', на 2 000 000 ₽ — '+award(100)+', на 2 200 000 ₽ — '+award(110)+', на 2 400 000 ₽ — '+award(120)+'.':'Укажите ставку продаж в блоке 04.'
+const fixedPlan=ok('salary','lrate','arate')?rnd(v.salary+v.lrate+v.arate):null
+const month=fixedPlan!=null&&ok('bonus','rrate')?rnd(fixedPlan+v.bonus+v.rrate):null
+$('payExample').textContent=month!=null?'При выполнении всех четырёх планов на 100% начисление за месяц составит '+rub(month)+' до НДФЛ. В эту сумму входит премия за ROMI '+rub(v.rrate)+'. Премию по регламенту добавьте отдельно в блоке 01.':'Проверьте ставки.'
 const tax=x=>Math.round(Math.min(x,2400000)*.13+Math.min(Math.max(0,x-2400000),2600000)*.15+Math.min(Math.max(0,x-5000000),15000000)*.18+Math.min(Math.max(0,x-20000000),30000000)*.2+Math.max(0,x-50000000)*.22)
-const month=fixedPlan!=null&&ok('bonus')?rnd(fixedPlan+v.bonus):null
-const annual=month!=null&&extra!=null?rnd(12*month+4*extra):null
+const annual=month==null?null:rnd(12*month)
 const net=annual==null?null:rnd((annual-tax(annual))/12)
 const list=(a,b)=>'<div class="line">'+a+'<b>'+rub(b)+'</b></div>'
-const parts=[['План по лидам',v.lrate],['Стоимость лида',v.crate],['Конверсия в оплату',v.arate],['План продаж',v.bonus],['ROMI · ⅓ квартальной ставки',extra==null?null:extra/3]]
+const parts=[['План по лидам',v.lrate],['План по сделкам',v.arate],['План продаж',v.bonus],['ROMI за месяц',v.rrate]]
 const pool=annual==null?null:annual/12-v.salary
 $('weights').innerHTML=parts.map(([name,sum],i)=>'<div class="line" style="padding-left:9px;border-left:4px solid '+tones[i+1]+'">'+name+'<b>'+rub(sum)+' · '+(pool>0?fmt(100*sum/pool)+'%':'—')+'</b></div>').join('')+list('Всего за месяц в среднем',pool)
-$('target').innerHTML='<h3>При выполнении всех планов на 100%</h3><div style="padding:12px;background:#f2f84c;border-radius:8px"><b style="font-size:22px" id="net">'+rub(net)+'</b><br>на руки в среднем за месяц</div><p><b>+ Премия по регламенту</b><br>Начисляется сверх этой суммы. Размер зависит от итогов месяца.</p><h3>В среднем до НДФЛ, ₽ в месяц</h3>'+list('Оклад',v.salary)+list('План по лидам',v.lrate)+list('Стоимость лида',v.crate)+list('План продаж',v.bonus)+list('Конверсия в оплату',v.arate)+list('ROMI',ok('rrate')?v.rrate/3:null)+list('Всего до НДФЛ',annual==null?null:annual/12)+'<h3 style="margin-top:16px">График начислений</h3>'+list('Обычный месяц',month)+list('Месяц с премией за квартал',annual==null?null:month+extra)+list('За год до НДФЛ',annual)+list('НДФЛ за год',annual==null?null:tax(annual))+list('За год на руки',annual==null?null:annual-tax(annual))+'<p class="hint">Прогноз при выполнении плана все 12 месяцев и четыре квартала. Премия по регламенту входит в фактическое начисление, в прогнозе она не учтена. Для резидента РФ по обычной шкале НДФЛ 2026 года без вычетов и других доходов. Сумма каждой выплаты зависит от накопленного дохода. <a href="https://www.nalog.gov.ru/rn64/news/activities_fts/16639359/">ФНС России</a> · 21.12.2026</p>'
+$('target').innerHTML='<h3>При выполнении всех планов на 100%</h3><div style="padding:12px;background:#f2f84c;border-radius:8px"><b style="font-size:22px" id="net">'+rub(net)+'</b><br>на руки в среднем за месяц</div><p><b>+ Премия по регламенту</b><br>Начисляется сверх этой суммы. Размер зависит от итогов месяца.</p><h3>В среднем до НДФЛ, ₽ в месяц</h3>'+list('Оклад',v.salary)+list('План по лидам',v.lrate)+list('План продаж',v.bonus)+list('План по сделкам',v.arate)+list('ROMI',v.rrate)+list('Всего до НДФЛ',annual==null?null:annual/12)+'<h3 style="margin-top:16px">Прогноз за год</h3>'+list('За год до НДФЛ',annual)+list('НДФЛ за год',annual==null?null:tax(annual))+list('За год на руки',annual==null?null:annual-tax(annual))+'<p class="hint">Прогноз при выполнении плана все 12 месяцев. Премия по регламенту входит в фактическое начисление, в прогнозе она не учтена. Для резидента РФ по обычной шкале НДФЛ 2026 года без вычетов и других доходов. Сумма каждой выплаты зависит от накопленного дохода. <a href="https://www.nalog.gov.ru/rn64/news/activities_fts/16639359/">ФНС России</a> · 21.12.2026</p>'
 
 }
 function fill(data){for(let el of inputs)el.value=data[el.id]??'';tab('calc');update()}
-$('demo').onclick=()=>{if(inputs.some(el=>el.value!==String(initial[el.id]??''))&&!confirm('Заменить введённые данные примером?'))return;fill({...initial,lp:100,lf:100,spend:100000,cpl:1000,sp:2000000,sf:2000000,bonus:37930,qs:300000,paid:20,goal:20,romPlan:100,margin:600000});$('mode').textContent='Учебный пример. Премия по регламенту в примере равна нулю.'}
+$('demo').onclick=()=>{if(inputs.some(el=>el.value!==String(initial[el.id]??''))&&!confirm('Заменить введённые данные примером?'))return;fill({...initial,lp:100,lf:100,sp:2000000,sf:2000000,bonus:37930,qs:100000,deals:20,dealPlan:20,romPlan:100,margin:200000});$('mode').textContent='Учебный пример. Премия по регламенту в примере равна нулю.'}
 $('reset').onclick=()=>{if(confirm('Очистить расчёт и восстановить исходные ставки?')){fill(initial);$('mode').textContent='Новый расчёт'}}
 for(let el of inputs)el.oninput=()=>{update();$('mode').textContent='Черновик. Сохраните копию перед сменой месяца.'}
 $('print').onclick=()=>window.print()
