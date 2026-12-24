@@ -160,7 +160,8 @@ $('save').onclick=()=>{
 }
 const endpoint='https://script.google.com/macros/s/AKfycbyRd1mcXMPcHz9lIYskCQfQ258aFPvN4-b58lV9Or2JJcLWIKouzWxujoUYNaXWI1g36A/exec'
 const snapshot=()=>({...values(),rows:rows().map(el=>inputs(el).map(value))})
-let touched=false,dirty=false,saving=false,retryVersion=null
+let touched=false,dirty=false,saving=false,retryVersion=null,lastSaved=null
+const unchanged='Эта версия уже сохранена. Изменений нет.'
 const statusText=t=>$('storageNote').textContent=t
 function markDraft(){
  touched=true;dirty=true
@@ -183,6 +184,7 @@ $('saveVersion').onclick=async()=>{
  touched=true
  if($('save').disabled){statusText('Исправьте ошибки в расчёте перед сохранением.');return}
  const data=snapshot(),raw=JSON.stringify(data)
+ if(raw===lastSaved){dirty=false;statusText(unchanged);return}
  if(raw.length>32000){statusText('Слишком много данных для одной версии. Скачайте HTML.');return}
  const v=retryVersion&&JSON.stringify(retryVersion.data)===raw?retryVersion:{id:crypto.randomUUID(),data,amounts:window.amountsForSheet}
  saving=true
@@ -190,10 +192,12 @@ $('saveVersion').onclick=async()=>{
  statusText('Сохраняем версию…')
  try{
  const r=await fetch(endpoint,{method:'POST',body:JSON.stringify(v),credentials:'omit',signal:AbortSignal.timeout(30000)})
- if(!r.ok||(await r.json()).id!==v.id)throw Error()
+ const result=await r.json()
+ if(!r.ok||result.id!==v.id)throw Error()
+ lastSaved=raw
  retryVersion=null
  dirty=JSON.stringify(snapshot())!==raw
- statusText(dirty?'Версия сохранена. Новые изменения остались в черновике.':'Версия сохранена в общей истории.')
+ statusText(dirty?'Версия сохранена. Новые изменения остались в черновике.':result.duplicate?unchanged:'Версия сохранена в общей истории.')
  }catch{
  retryVersion=v;dirty=true
  statusText('Сохранение не подтверждено. Проверьте связь и нажмите «Сохранить версию» ещё раз.')
