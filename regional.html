@@ -29,14 +29,14 @@ fieldset.rate-settings{border:0;border-top:1px solid var(--line);padding:12px 0 
 .credit a{color:inherit}.credit b{font-size:14px}
 @media print{.historyActions,#versions,.credit{display:none}}
 footer{border:0;padding:0;margin-top:16px}.credit{display:flex;justify-content:space-between;align-items:center;gap:16px;background:#000;color:#fff;padding:10px 16px;font-size:12px;line-height:1.45;margin:0}.credit>div:first-child{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:center}.credit img{grid-area:1/1/3/2;width:56px;filter:brightness(0) invert(1)}.credit b{font-size:13px}.credit p{margin:0}.contacts{display:grid;grid-template-columns:auto auto;gap:4px 16px;text-align:right}.credit a{text-decoration:none;color:white;white-space:nowrap}.credit a:hover{text-decoration:underline}@media(max-width:800px){.credit{display:grid;gap:8px;padding:10px 12px}.contacts{display:flex;flex-wrap:wrap;gap:6px 14px}.credit img{width:44px;grid-area:1/1}.credit p{grid-column:1/-1}.credit>div:first-child{gap:4px 10px}}@media print{.credit{display:none}}
-</style><main><header><div class="eyebrow">КопСервис<br><span class="muted">Инструмент расчёта мотивации</span></div></header><div class="context"><div class="role-line"><b>Белоногов Андрей</b><span>Руководитель отдела развития</span></div><h1>Калькулятор мотивации</h1></div><nav role="tablist" aria-label="Разделы калькулятора"><button id="tab-calc" role="tab" aria-selected="true" aria-controls="calc">01 / Фактический расчёт</button><button id="tab-conditions" role="tab" aria-selected="false" aria-controls="conditions" tabindex="-1">02 / Условия мотивации</button></nav><section id="calc" role="tabpanel" aria-labelledby="tab-calc"><div class="layout"><div><div class="card"><div class="cardhead"><h2>Период</h2><span class="num">01</span></div><label for="period">Расчётный период</label><select id="period"><option value="">Выберите период</option><option value="Ноябрь 2026">Ноябрь 2026</option><option value="Декабрь 2026">Декабрь 2026</option><option value="Январь 2027">Январь 2027</option><option value="Февраль 2027">Февраль 2027</option><option value="Март 2027">Март 2027</option><option value="Апрель 2027">Апрель 2027</option><option value="Май 2027">Май 2027</option><option value="Июнь 2027">Июнь 2027</option><option value="Июль 2027">Июль 2027</option><option value="Август 2027">Август 2027</option><option value="Сентябрь 2027">Сентябрь 2027</option><option value="Октябрь 2027">Октябрь 2027</option><option value="Ноябрь 2027">Ноябрь 2027</option><option value="Декабрь 2027">Декабрь 2027</option></select><div class="pair"><div><label for="months">Месяцев фиксированной части</label><input id="months" type="number" min="0" step="1" value="1"></div><div><label for="plan">Годовой план, голов</label><input id="plan" type="number" min="1" step="1" value="50000"></div></div><p class="hint">План влияет на процент выполнения. Пороги ставок остаются фиксированными.</p></div><div class="card"><div class="cardhead"><h2>Первичные продажи ФОК</h2><span class="num">02</span></div><label for="before">С начала года до расчётного периода, голов</label><input id="before" type="number" min="0" step="1" value="0"><p class="hint">Вносите новые договоры по порядку поступления предоплаты. Перед вводом проверьте участие Андрея и отсутствие договоров с хозяйством за предыдущие 12 месяцев.</p>
+#saveVersion{background:var(--accent);border-color:var(--accent);color:var(--ink);font-weight:700}#saveVersion:hover{background:#e6ee3c}#saveVersion:disabled{opacity:.6;cursor:wait}.actions button{min-width:0;padding:9px 3px;overflow-wrap:anywhere;font-size:11px}.actions #save{flex:1.26}@media print{#saveVersion{display:none}}</style><main><header><div class="eyebrow">КопСервис<br><span class="muted">Инструмент расчёта мотивации</span></div></header><div class="context"><div class="role-line"><b>Белоногов Андрей</b><span>Руководитель отдела развития</span></div><h1>Калькулятор мотивации</h1></div><nav role="tablist" aria-label="Разделы калькулятора"><button id="tab-calc" role="tab" aria-selected="true" aria-controls="calc">01 / Фактический расчёт</button><button id="tab-conditions" role="tab" aria-selected="false" aria-controls="conditions" tabindex="-1">02 / Условия мотивации</button></nav><section id="calc" role="tabpanel" aria-labelledby="tab-calc"><div class="layout"><div><div class="card"><div class="cardhead"><h2>Период</h2><span class="num">01</span></div><label for="period">Расчётный период</label><select id="period"><option value="">Выберите период</option><option value="Ноябрь 2026">Ноябрь 2026</option><option value="Декабрь 2026">Декабрь 2026</option><option value="Январь 2027">Январь 2027</option><option value="Февраль 2027">Февраль 2027</option><option value="Март 2027">Март 2027</option><option value="Апрель 2027">Апрель 2027</option><option value="Май 2027">Май 2027</option><option value="Июнь 2027">Июнь 2027</option><option value="Июль 2027">Июль 2027</option><option value="Август 2027">Август 2027</option><option value="Сентябрь 2027">Сентябрь 2027</option><option value="Октябрь 2027">Октябрь 2027</option><option value="Ноябрь 2027">Ноябрь 2027</option><option value="Декабрь 2027">Декабрь 2027</option></select><div class="pair"><div><label for="months">Месяцев фиксированной части</label><input id="months" type="number" min="0" step="1" value="1"></div><div><label for="plan">Годовой план, голов</label><input id="plan" type="number" min="1" step="1" value="50000"></div></div><p class="hint">План влияет на процент выполнения. Пороги ставок остаются фиксированными.</p></div><div class="card"><div class="cardhead"><h2>Первичные продажи ФОК</h2><span class="num">02</span></div><label for="before">С начала года до расчётного периода, голов</label><input id="before" type="number" min="0" step="1" value="0"><p class="hint">Вносите новые договоры по порядку поступления предоплаты. Перед вводом проверьте участие Андрея и отсутствие договоров с хозяйством за предыдущие 12 месяцев.</p>
 <div id="deals"></div><button id="add" type="button">+ Добавить договор</button><div class="error" id="dealError"></div>
 <div class="line"><span>Голов по подтверждённым заявкам</span><b id="heads"></b></div><div class="line"><span>Стоимость первичной ФОК</span><b id="base"></b></div>
 <details open><summary>Расшифровка по ступеням</summary><div class="tablewrap"><table><thead><tr><th>Ступень, голов</th><th>Ставка</th><th>В периоде</th><th>Начислено</th></tr></thead><tbody id="tiers"></tbody></table></div></details><p class="hint">Количество голов по заявке умножается на тариф первичной ФОК из договора. При переходе через порог новая ставка действует только на следующие головы. С 50 000-й головы ставка составляет до 4%.</p></div><div class="card"><div class="cardhead"><h2>KPI за месяц · до 50 000 ₽</h2><span class="num">03</span></div>
 <p class="hint">Введите согласованный план и факт. При выполнении от 100% начисляется лимит, при нулевом факте — 0 ₽. При частичном выполнении введите согласованную сумму вручную. Если план пока не утверждён, оставьте план и факт пустыми. Начисление можно указать вручную.</p>
 <div class="km"><h3>Тактические задачи по диаграмме Ганта</h3><div class="kgrid"><label>План, шт.<input id="p0" type="number" min="1" step="1" placeholder="План"></label><label>Факт, шт.<input id="f0" type="number" min="0" step="1" placeholder="Факт"></label><label>Выполнение<output id="pct0">—</output></label><label>Начислено, ₽<input id="k0" type="number" min="0" step="0.01" value="0" max="10000"></label></div><p class="hint" id="kh0"></p></div><div class="km"><h3>Переговоры с собственниками или руководителями хозяйств</h3><div class="kgrid"><label>План, шт.<input id="p1" type="number" min="1" step="1" placeholder="План"></label><label>Факт, шт.<input id="f1" type="number" min="0" step="1" placeholder="Факт"></label><label>Выполнение<output id="pct1">—</output></label><label>Начислено, ₽<input id="k1" type="number" min="0" step="0.01" value="0" max="30000"></label></div><p class="hint" id="kh1"></p></div><div class="km"><h3>Предварительные договоры, переданные в отдел продаж</h3><div class="kgrid"><label>План, шт.<input id="p2" type="number" min="1" step="1" placeholder="План"></label><label>Факт, шт.<input id="f2" type="number" min="0" step="1" placeholder="Факт"></label><label>Выполнение<output id="pct2">—</output></label><label>Начислено, ₽<input id="k2" type="number" min="0" step="0.01" value="0" max="10000"></label></div><p class="hint" id="kh2"></p></div><div id="kerr" class="error"></div><p class="hint">Засчитывайте только состоявшиеся предметные переговоры с собственниками или руководителями сельхозпредприятий. Переписка, отправка КП, приглашения и встречи с поставщиками или партнёрами не учитываются.</p>
 </div><div class="card others"><div class="cardhead"><h2>Другие начисления</h2><span class="num">04</span></div><div class="trio"><div><label for="repeat">Сопровождение второго года с 3-го заезда, голов</label><input id="repeat" type="number" min="0" step="1" value="0"><p class="hint"><span id="repeat-rate-note">9</span> ₽ / голову за каждый заезд бригады по комплексной программе ФОК / ЛОК на втором году сотрудничества, начиная с третьего заезда с начала работы с хозяйством. Оба условия должны выполняться одновременно.</p></div><div><label for="sales">Сумма сделок с предоплатой, ₽</label><input id="sales" type="number" min="0" step="0.01" value="0"><p class="hint">Включайте полную стоимость сделок, по которым поступила предоплата за станки, ванны, АКВ, другое оборудование, расходные материалы и химические средства, включая КС-1 и КС-2. Ставка — <span id="sales-percent-note">4</span>%. Отгрузку и окончательный расчёт ждать не требуется.</p></div>
-<div><label for="audit">Сумма договоров на платный аудит, ₽</label><input id="audit" type="number" min="0" step="0.01" value="0"><p class="hint">7% Белоногову за заключение договора. Бесплатный аудит не оплачивается.</p><label class="tick"><input id="confirmed" type="checkbox">Основание и месяц начисления согласованы</label><p class="hint" id="auditNote"></p></div></div></div></div><aside class="summary"><div class="total"><div class="eyebrow">Итого к начислению</div><div class="money" id="total" aria-live="polite">150 000 ₽</div><div style="font-size:12px" id="periodLabel">За расчётный период</div></div><div class="card" style="margin-top:16px"><div class="line"><span>Фиксированная часть</span><b id="fixed"></b></div><div class="line"><span>KPI за месяц</span><b id="kpi"></b></div><div class="line"><span>ФОК</span><b id="fok"></b></div><div class="line"><span>Сопровождение</span><b id="rep"></b></div><div class="line"><span>Оборудование</span><b id="sale"></b></div><div class="line"><span>Платный аудит</span><b id="aud"></b></div><div class="line"><b>Переменная часть</b><b id="variable"></b></div><p class="eyebrow" style="margin-top:24px">Годовой объём ФОК</p><h2 id="cumulative" style="margin-bottom:0"></h2><div class="progress"><span id="bar"></span></div><div class="hint" id="completion"></div></div><div id="error" class="error" role="alert"></div><div class="historyActions"><button id="showHistory" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7M12 7v5l4 2"/></svg>История версий</button><button type="button" id="clearSheet">Очистить лист</button></div><dialog id="versions" aria-labelledby="historyTitle"><div class="cardhead"><h2 id="historyTitle">История версий</h2><button id="closeHistory">Закрыть</button></div><div id="versionList"></div></dialog><div class="actions"><button id="save">Сохранить заполненный HTML</button><button id="print">Печать / PDF</button></div><p class="hint"><span id="storageNote" role="status">Версии сохраняются автоматически в общей таблице.</span> История доступна всем, у кого есть ссылка.</p><div class="step"><b>Следующий шаг</b><br>Сверьте каждое начисление с его основанием на вкладке условий. Акт по техническому заданию относится к фиксированной части.</div></aside></div></section><section id="conditions" role="tabpanel" aria-labelledby="tab-conditions" hidden><h2>Правила, на которых построен расчёт</h2><p class="hint">Основание — <a href="https://docs.google.com/spreadsheets/d/15arqzko2sz-A5_ojMhqza3tWKiBuYWyusOhOJLcFB4w/edit" style="color:inherit">таблица условий и калькулятора</a>.</p><p class="hint">Измените суммы и ставки прямо в полях ниже — начисления обновятся автоматически.</p><div id="terms-error" class="error" role="alert"></div><p>Территории: Удмуртия, Татарстан, Башкортостан, Кировская область, Казахстан.</p><div class="conditions"><div class="card"><div class="eyebrow muted">Фиксированная часть</div><h2 class="term-amount"><input class="term-input term-fixed" id="fixedRate" type="number" min="0" step="0.01" value="150000" aria-label="Фиксированная часть, рублей в месяц"> ₽ / месяц</h2><h3>Обязательные действия</h3><ul>
+<div><label for="audit">Сумма договоров на платный аудит, ₽</label><input id="audit" type="number" min="0" step="0.01" value="0"><p class="hint">7% Белоногову за заключение договора. Бесплатный аудит не оплачивается.</p><label class="tick"><input id="confirmed" type="checkbox">Основание и месяц начисления согласованы</label><p class="hint" id="auditNote"></p></div></div></div></div><aside class="summary"><div class="total"><div class="eyebrow">Итого к начислению</div><div class="money" id="total" aria-live="polite">150 000 ₽</div><div style="font-size:12px" id="periodLabel">За расчётный период</div></div><div class="card" style="margin-top:16px"><div class="line"><span>Фиксированная часть</span><b id="fixed"></b></div><div class="line"><span>KPI за месяц</span><b id="kpi"></b></div><div class="line"><span>ФОК</span><b id="fok"></b></div><div class="line"><span>Сопровождение</span><b id="rep"></b></div><div class="line"><span>Оборудование</span><b id="sale"></b></div><div class="line"><span>Платный аудит</span><b id="aud"></b></div><div class="line"><b>Переменная часть</b><b id="variable"></b></div><p class="eyebrow" style="margin-top:24px">Годовой объём ФОК</p><h2 id="cumulative" style="margin-bottom:0"></h2><div class="progress"><span id="bar"></span></div><div class="hint" id="completion"></div></div><div id="error" class="error" role="alert"></div><div class="historyActions"><button id="showHistory" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7M12 7v5l4 2"/></svg>История версий</button><button type="button" id="clearSheet">Очистить лист</button></div><dialog id="versions" aria-labelledby="historyTitle"><div class="cardhead"><h2 id="historyTitle">История версий</h2><button id="closeHistory">Закрыть</button></div><div id="versionList"></div></dialog><div class="actions"><button id="saveVersion" type="button">Сохранить версию</button><button id="save">Сохранить заполненный HTML</button><button id="print">Печать / PDF</button></div><p class="hint"><span id="storageNote" role="status">Сохранение только по кнопке «Сохранить версию».</span> История доступна всем, у кого есть ссылка.</p><div class="step"><b>Следующий шаг</b><br>Сверьте каждое начисление с его основанием на вкладке условий. Акт по техническому заданию относится к фиксированной части.</div></aside></div></section><section id="conditions" role="tabpanel" aria-labelledby="tab-conditions" hidden><h2>Правила, на которых построен расчёт</h2><p class="hint">Основание — <a href="https://docs.google.com/spreadsheets/d/15arqzko2sz-A5_ojMhqza3tWKiBuYWyusOhOJLcFB4w/edit" style="color:inherit">таблица условий и калькулятора</a>.</p><p class="hint">Измените суммы и ставки прямо в полях ниже — начисления обновятся автоматически.</p><div id="terms-error" class="error" role="alert"></div><p>Территории: Удмуртия, Татарстан, Башкортостан, Кировская область, Казахстан.</p><div class="conditions"><div class="card"><div class="eyebrow muted">Фиксированная часть</div><h2 class="term-amount"><input class="term-input term-fixed" id="fixedRate" type="number" min="0" step="0.01" value="150000" aria-label="Фиксированная часть, рублей в месяц"> ₽ / месяц</h2><h3>Обязательные действия</h3><ul>
 <li><b>Поиск хозяйств.</b> Уточнять поголовье, потребность в услугах и кто принимает решение о сотрудничестве.</li>
 <li><b>Переговоры.</b> Проводить встречи и презентации, организовывать вводные аудиты, согласовывать с хозяйством следующий шаг и дату.</li>
 <li><b>Подготовка сделки.</b> Передавать заинтересованные хозяйства в отдел продаж. Контролировать подписание договора, оформление заявки с поголовьем и поступление предоплаты.</li>
@@ -148,11 +148,11 @@ document.addEventListener('input',e=>{
 })
 $('print').onclick=()=>window.print()
 $('save').onclick=()=>{
- record();const data=snapshot()
+ const data=snapshot()
  const clone=document.documentElement.cloneNode(true)
- clone.querySelector('#clearSheet').disabled=false
+ for(const b of clone.querySelectorAll('#clearSheet,#saveVersion,#showHistory'))b.disabled=false
  clone.querySelector('#versionList').replaceChildren()
- clone.querySelector('#storageNote').textContent='Изменения сохраняются в общей таблице.'
+ clone.querySelector('#storageNote').textContent='Открыт расчёт из файла.'
  clone.querySelector('#deals').replaceChildren()
  clone.querySelector('#saved-data').textContent=JSON.stringify(data).replaceAll('<','\\u003c')
  const url=URL.createObjectURL(new Blob(['<!doctype html>\n'+clone.outerHTML],{type:'text/html;charset=utf-8'})),a=document.createElement('a')
@@ -160,75 +160,48 @@ $('save').onclick=()=>{
 }
 const endpoint='https://script.google.com/macros/s/AKfycbyRd1mcXMPcHz9lIYskCQfQ258aFPvN4-b58lV9Or2JJcLWIKouzWxujoUYNaXWI1g36A/exec'
 const snapshot=()=>({...values(),rows:rows().map(el=>inputs(el).map(value))})
-$('clearSheet').onclick=async()=>{
- if(!confirm('Начать новый расчёт? Период, показатели и договоры будут очищены. Ставки и история версий сохранятся.'))return
- touched=true
- const invalid=dirty&&$('save').disabled
- if(invalid&&!confirm('В текущем расчёте есть ошибки. Очистить его без сохранения этих изменений?'))return
- const beforeClear=JSON.stringify(snapshot())
- $('clearSheet').disabled=true
- try{
- if(invalid){clearTimeout(timer);dirty=false}
- const saved=await record()
- if(!saved||dirty||JSON.stringify(snapshot())!==beforeClear){
- statusText('Лист не очищен. Проверьте сохранение изменений и повторите.')
- return
- }
+let touched=false,dirty=false,saving=false,retryVersion=null
+const statusText=t=>$('storageNote').textContent=t
+function markDraft(){
+ touched=true;dirty=true
+ statusText('Черновик. Чтобы добавить расчёт в историю, нажмите «Сохранить версию».')
+}
+document.addEventListener('input',markDraft)
+document.addEventListener('click',e=>{if(e.target.closest('#add,.tools button'))markDraft()},true)
+window.addEventListener('beforeunload',e=>{if(dirty||saving){e.preventDefault();e.returnValue=true}})
+$('clearSheet').onclick=()=>{
+ if(!confirm('Очистить лист? Несохранённые изменения пропадут. Ставки и история версий сохранятся.'))return
+ touched=true;dirty=false
  const next={...defaults}
  for(const field of fields)if(field.closest('#conditions')&&field.validity.valid&&field.value!=='')next[field.id]=field.value
- restore(next)
- tab('calc')
- statusText('Новый расчёт. Предыдущие версии доступны в истории.')
+ restore(next);tab('calc')
+ statusText('Новый расчёт. В историю он попадёт только после сохранения версии.')
  $('period').focus()
- }finally{$('clearSheet').disabled=false}
 }
-let touched=false
-let timer,dirty=false,flight=null
-const pending=new Map(),prefix='kopservice.regional.pending.'
-const statusText=t=>$('storageNote').textContent=t
-try{for(const key of Object.keys(localStorage))if(key.startsWith(prefix)){
- const v=JSON.parse(localStorage.getItem(key));pending.set(v.id,v)
-}}catch{}
-async function flush(){
- if(flight)return flight
- if(!pending.size)return true
- flight=(async()=>{
- try{
- statusText('Сохраняем в таблицу…')
- for(const [id,v] of pending){
- const r=await fetch(endpoint,{method:'POST',body:JSON.stringify(v),credentials:'omit',keepalive:true,signal:AbortSignal.timeout(30000)})
- if((await r.json()).id!==id)throw Error()
- pending.delete(id)
- try{localStorage.removeItem(prefix+id)}catch{}
- }
- if(!dirty)statusText('Сохранено в общей таблице.')
- return true
- }catch{statusText('Нет подтверждения записи в таблицу. Откройте историю, чтобы повторить.');return false}
- })()
- try{return await flight}finally{flight=null}
-}
-function record(){
- clearTimeout(timer)
- if(dirty){
- if($('save').disabled){statusText('Исправьте ошибки для сохранения версии.');return flush()}
- const v={id:crypto.randomUUID(),data:snapshot(),amounts:window.amountsForSheet}
- if(JSON.stringify(v.data).length>32000){statusText('Слишком много данных для одной версии. Скачайте HTML.');return false}
- pending.set(v.id,v)
- try{localStorage.setItem(prefix+v.id,JSON.stringify(v))}catch{}
- dirty=false
- }
- return flush()
-}
-function schedule(){
+$('saveVersion').onclick=async()=>{
+ if(saving)return
  touched=true
- dirty=true;clearTimeout(timer);timer=setTimeout(record,2500)
- statusText('Изменения будут сохранены в общей таблице.')
+ if($('save').disabled){statusText('Исправьте ошибки в расчёте перед сохранением.');return}
+ const data=snapshot(),raw=JSON.stringify(data)
+ if(raw.length>32000){statusText('Слишком много данных для одной версии. Скачайте HTML.');return}
+ const v=retryVersion&&JSON.stringify(retryVersion.data)===raw?retryVersion:{id:crypto.randomUUID(),data,amounts:window.amountsForSheet}
+ saving=true
+ $('saveVersion').disabled=$('showHistory').disabled=$('clearSheet').disabled=true
+ statusText('Сохраняем версию…')
+ try{
+ const r=await fetch(endpoint,{method:'POST',body:JSON.stringify(v),credentials:'omit',signal:AbortSignal.timeout(30000)})
+ if(!r.ok||(await r.json()).id!==v.id)throw Error()
+ retryVersion=null
+ dirty=JSON.stringify(snapshot())!==raw
+ statusText(dirty?'Версия сохранена. Новые изменения остались в черновике.':'Версия сохранена в общей истории.')
+ }catch{
+ retryVersion=v;dirty=true
+ statusText('Сохранение не подтверждено. Проверьте связь и нажмите «Сохранить версию» ещё раз.')
+ }finally{
+ saving=false
+ $('saveVersion').disabled=$('showHistory').disabled=$('clearSheet').disabled=false
+ }
 }
-document.addEventListener('input',schedule)
-document.addEventListener('click',e=>{if(e.target.closest('#add,.tools button'))schedule()},true)
-window.addEventListener('pagehide',record)
-window.addEventListener('online',flush)
-document.addEventListener('visibilitychange',()=>{if(document.hidden)record()})
 async function showPage(end=0){
  const box=$('versionList'),msg=document.createElement('span')
  msg.textContent='Загружаем версии…';box.append(msg)
@@ -242,9 +215,9 @@ async function showPage(end=0){
  title.textContent=(item.data.period||'Без периода')+' · '+fmt.format(item.total)+' ₽'
  button.append(title,document.createElement('br'),new Date(item.date).toLocaleString('ru-RU')+' · Открыть')
  button.onclick=()=>{
- if(!confirm('Открыть выбранную версию вместо текущего расчёта?'))return
- clearTimeout(timer);dirty=false;restore(item.data);$('versions').close()
- statusText('Открыта версия от '+new Date(item.date).toLocaleString('ru-RU')+'. Изменения сохранятся отдельно.')
+ if(!confirm('Открыть выбранную версию? Несохранённые изменения пропадут.'))return
+ dirty=false;restore(item.data);$('versions').close()
+ statusText('Открыта версия от '+new Date(item.date).toLocaleString('ru-RU')+'. Для записи изменений нажмите «Сохранить версию».')
  }
  box.append(button)
  }
@@ -256,9 +229,7 @@ async function showPage(end=0){
 }
 $('showHistory').onclick=async()=>{
  touched=true;$('versions').showModal()
- $('versionList').textContent='Проверяем сохранение…'
- const saved=await record()
- $('versionList').textContent=saved?'':'Последние изменения не отправлены. '
+ $('versionList').replaceChildren()
  await showPage()
 }
 $('closeHistory').onclick=()=>$('versions').close()
@@ -270,7 +241,7 @@ async function loadLatest(){
  return
  }
  statusText('Загружаем последний расчёт…')
- if(!await flush()||touched)return
+
  try{
  const response=await fetch(endpoint+'?end=0&t='+Date.now(),{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(30000)})
  const {items}=await response.json()
