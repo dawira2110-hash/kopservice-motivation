@@ -27,17 +27,17 @@ main{max-width:1320px}#leadinfo{display:flex;gap:8px 22px;flex-wrap:wrap;margin-
 </style><style>#conditions{display:grid;gap:16px}#conditions .card{padding:22px;margin:0}#conditions p{font-size:14px;line-height:1.65}#conditions h3{margin-top:20px}#conditions .line{flex-wrap:wrap}#conditions #payExample{background:#eef6f4;padding:14px;border-radius:8px}</style><style>.math{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;padding:10px 0;border-bottom:1px solid #dee3e5;font-size:13px;font-variant-numeric:tabular-nums}.math strong{color:#205d55}.math span{overflow-wrap:anywhere}.math b{font-weight:700}#levels td:nth-child(2){font-weight:700;color:#205d55}</style><style>@media(min-width:681px) and (max-width:1170px){.equation{display:grid;grid-template-columns:repeat(3,minmax(0,1fr) 14px) minmax(0,1fr)}.equation .sign:nth-child(6){display:block}.equation .sign:nth-child(8){display:none}.equation .part:last-child{grid-column:1/-1}}@media(min-width:1171px){.equation{gap:6px}.part{padding:12px 9px}.part b,.part.result b{font-size:clamp(15px,1.36vw,19px)}}@media(max-width:340px){main{padding:10px;overflow-wrap:anywhere}nav,header,.bandline,.line,.sumrow,.breakdown strong{flex-wrap:wrap}.layout>div,.grid3,#calc .grid3,.part,#conditions #levels tr{grid-template-columns:minmax(0,1fr)}.part>*{grid-column:1;grid-row:auto;white-space:normal}.actions{display:grid;grid-template-columns:1fr}input,label,.card,button{min-width:0;max-width:100%}.role-line{flex-wrap:wrap}h1{font-size:20px}}</style><div class="equation" id="equation" aria-label="Состав начисления"></div><nav role="tablist"><button id="tab-calc" role="tab" aria-selected="true">01 / Фактический расчёт</button><button id="tab-conditions" role="tab" aria-selected="false">02 / Условия мотивации</button></nav>
 <div class="layout"><div>
 <section id="calc" role="tabpanel">
-<div class="card"><div class="bandline"><h2>01 / Оклад и премия</h2><span class="amount" id="amt0"></span></div><div class="grid3"><label>Период<input id="period" type="month" value="2026-12"></label><label>Оклад, ₽<input id="salaryview" readonly value="51 800"></label><label>Премия по регламенту, ₽<input id="general" value="0"></label></div><p class="hint"><b>Премия по регламенту</b> — ваша доля ежемесячного фонда премий компании. Она зависит от финансового результата компании и вашего вклада. Введите сумму до НДФЛ, которую подтвердил отдел расчётов с персоналом. Если премию не начислили, оставьте 0. Бонусы из блоков 02–04 сюда не включайте.</p></div>
-<div class="card"><div class="bandline"><h2>02 / План по лидам</h2><span class="amount" id="amt1"></span></div><p>Учитываем уникальные обращения, которые отдел продаж принял за месяц. У клиента подтверждена потребность, известны объём и сроки, согласован следующий шаг.</p><p>При выполнении плана по лидам ниже 50% премия за количество лидов равна нулю. От 50% до 100% платим пропорционально выполнению. При 110% и 120% плана ставка увеличивается на 10% и 20% соответственно.</p><div class="grid3"><label>План по лидам, шт.<input id="lp"></label><label>Факт, шт.<input id="lf"></label></div><div id="leadinfo" aria-live="polite"></div><div class="math" id="leadMath"></div></div>
-<div class="card"><div class="bandline"><h2>03 / План по сделкам</h2><span class="amount" id="amt2"></span></div>
-<p>Один заключённый договор — одна сделка. Укажите число договоров по лидам продвижения, подписанных в этом месяце. Учитывайте и договоры по лидам прошлых месяцев. Количество новых лидов не влияет на эту премию.</p>
-<div class="grid3"><label>План сделок, шт.<input id="dealPlan"></label><label>Факт сделок, шт.<input id="deals"></label></div>
+<div class="card"><div class="bandline"><h2>01 / Оклад и премия</h2><span class="amount" id="amt0"></span></div><div class="grid3"><label>Период<input id="period" type="month" value="2027-01"></label><label>Оклад, ₽<input id="salaryview" readonly value="51 800"></label><label>Премия по регламенту, ₽<input id="general" value="0"></label></div><p class="hint"><b>Премия по регламенту</b> — ваша доля ежемесячного фонда премий компании. Она зависит от финансового результата компании и вашего вклада. Введите сумму до НДФЛ, которую подтвердил отдел расчётов с персоналом. Если премию не начислили, оставьте 0. Бонусы из блоков 02–04 сюда не включайте.</p></div>
+<div class="card"><div class="bandline"><h2>02 / План по лидам</h2><span class="amount" id="amt1"></span></div><p>Учитываем уникальные обращения, которые отдел продаж принял за месяц. У клиента подтверждена потребность, известны объём и сроки, согласован следующий шаг.</p><p>Если источник зарегистрирован, укажите, сколько из принятых лидов пришло по рекомендации. Если учёта нет, оставьте 0.</p><div class="grid3"><label>План по лидам, шт.<input id="lp"></label><label>Принято всего, шт.<input id="lf"></label><label>Из них реферальных, шт.<input id="referrals" value="0"></label><label>Ставка за 100%, ₽<input id="lrate" placeholder="Введите ставку"></label></div><p>Ставка за лиды на согласовании. В учебном примере она условная. До её ввода итог не рассчитывается.</p><label><input type="checkbox" style="width:auto;min-height:0" id="trial"> Проверить вариант шкалы за лиды</label><p id="scaleNote"></p><div id="leadinfo" aria-live="polite"></div><div class="math" id="leadMath"></div></div>
+<div class="card"><div class="bandline"><h2>03 / Головы по договорам</h2><span class="amount" id="amt2"></span></div>
+<p>Сложите количество голов по договорам, подписанным в этом месяце по лидам продвижения, включая лиды прошлых месяцев. Дата оказания услуг здесь не влияет на расчёт.</p>
+<div class="grid3"><label>План, голов<input id="dealPlan"></label><label>По договорам, голов<input id="deals"></label></div>
 <p id="dealInfo" aria-live="polite" style="background:#fff4e8;color:#834714;padding:12px;border-radius:7px;font-weight:700"></p><div class="math" id="dealMath"></div></div>
-<div class="card"><div class="bandline"><h2>04 / План продаж</h2><span class="amount" id="amt3"></span></div><div class="grid3"><label>План продаж, ₽<input id="sp"></label><label>Факт продаж, ₽<input id="sf"></label><label>Бонус за месяц, ₽<input id="bonus" value="37930"></label></div><p id="salesinfo"></p><div class="math" id="saleMath"></div><div class="hint">Ниже 50% плана бонус равен нулю. От 50% до 100% он растёт пропорционально выполнению. От 100% применяется К = 1, от 110% — К = 1,1, от 120% — К = 1,2.</div></div>
+<div class="card"><div class="bandline"><h2>04 / Выручка по актам</h2><span class="amount" id="amt3"></span></div><p>Включайте только стоимость оказанных услуг, по которым клиент подписал акт в выбранном месяце. Сумма договора и дата оплаты на этот показатель не влияют.</p><div class="grid3"><label>План выручки, ₽<input id="sp"></label><label>По актам, ₽<input id="sf"></label><label>Бонус за месяц, ₽<input id="bonus" value="37930"></label></div><p id="salesinfo"></p><div class="math" id="saleMath"></div><div class="hint">Ниже 50% плана бонус равен нулю. От 50% до 100% он растёт пропорционально выполнению. От 100% применяется К = 1, от 110% — К = 1,1, от 120% — К = 1,2.</div></div>
 </section>
-<section id="conditions" hidden role="tabpanel"><div class="card"><h2>Из чего складывается доход</h2><p>Каждый месяц вы получаете оклад. К нему прибавляются премия по регламенту и выплаты за три показателя — количество лидов, число заключённых договоров и объём продаж в рублях. Ставки и начисления указаны до НДФЛ. В сводке показан средний месячный доход на руки при выполнении всех трёх планов на 100% каждый месяц. Премия по регламенту начисляется сверх целевого дохода.</p><h3>Распределение премий при 100% плана</h3><p>Вес показывает долю показателя в общей сумме премий за выполнение плана. Оклад и премия по регламенту в расчёт весов не входят.</p><div id="weights"></div><h3>Ставки за выполнение плана, ₽</h3><div class="grid3"><label>Оклад за месяц<input id="salary" value="51800" readonly></label><label>За план по лидам, ₽ в месяц<input id="lrate" value="189648.5"></label><label>За сделки в месяц<input id="arate" value="75859.5"></label><label>Бонус за продажи в месяц<output id="saleRate" style="padding:10px;background:#f2f4f6;border-radius:6px;font-size:16px"></output></label></div><p>Ставка — сумма премии при полном выполнении условия. Размер бонуса за продажи укажите в блоке 04 на вкладке расчёта.</p></div>
+<section id="conditions" hidden role="tabpanel"><div class="card"><h2>Из чего складывается доход</h2><p>Каждый месяц вы получаете оклад. К нему прибавляются премия по регламенту и выплаты за три показателя — количество лидов, количество голов по подписанным договорам и выручку по подписанным актам. Ставки и начисления указаны до НДФЛ. В сводке показан средний месячный доход на руки при выполнении всех трёх планов на 100% каждый месяц. Премия по регламенту начисляется сверх целевого дохода.</p><h3>Распределение премий при 100% плана</h3><p>Вес показывает долю показателя в общей сумме премий за выполнение плана. Оклад и премия по регламенту в расчёт весов не входят.</p><div id="weights"></div><h3>Ставки за выполнение плана, ₽</h3><div class="grid3"><label>Оклад за месяц<input id="salary" value="51800" readonly></label><label>За план по лидам, ₽ в месяц<output id="leadRate"></output></label><label>За головы по договорам, ₽<input id="arate" value="75859.5"></label><label>За выручку по актам, ₽<output id="saleRate" style="padding:10px;background:#f2f4f6;border-radius:6px;font-size:16px"></output></label></div><p>Ставка — сумма премии при полном выполнении условия. Ставку за лиды укажите в блоке 02, за выручку — в блоке 04 на вкладке расчёта.</p></div>
 <div class="card group" style="--tone:#287c75"><h2>Коэффициент выполнения плана</h2>
-<p><b>Премия = ставка × коэффициент выполнения плана (К).</b> Для количества лидов, сделок и продаж в рублях рассчитываем свой коэффициент. Делим факт на план и применяем пороги до округления.</p>
+<p><b>Премия = ставка × коэффициент выполнения плана (К).</b> Для каждого показателя рассчитываем свой коэффициент. Ниже приведена базовая шкала. Для лидов можно выбрать пробную шкалу в блоке 02 на вкладке расчёта. Делим факт на план и применяем пороги до округления.</p>
 <div class="line">Ниже 50%<b>К = 0</b></div>
 <div class="line">50% ≤ выполнение &lt; 100%<b>К = факт / план</b></div>
 <div class="line">100% ≤ выполнение &lt; 110%<b>К = 1</b></div>
@@ -46,7 +46,7 @@ main{max-width:1320px}#leadinfo{display:flex;gap:8px 22px;flex-wrap:wrap;margin-
 <p>Нижняя граница каждой ступени включена. При 109% платим 100% ставки, при 110% — 110%, при 120% и выше — 120%. Надбавка уже входит в коэффициент.</p>
 <p id="factorExample"></p>
 <h3>Сколько начислят при разных результатах</h3>
-<p>Примеры в рублях до НДФЛ. В каждой строке все три плана выполнены на указанный процент. В столбце «К» указан коэффициент для количества лидов, сделок и продаж в рублях. В итог входят только премии за показатели, без оклада и премии по регламенту.</p>
+<p>Примеры в рублях до НДФЛ. В каждой строке все три плана выполнены на указанный процент. Для лидов показан выбранный коэффициент, для голов и выручки — базовый. В итог входят только премии за показатели, без оклада и премии по регламенту.</p>
 <style>#conditions .tablewrap{overflow-x:auto}#levels td{white-space:nowrap}#conditions table :is(td,th){text-align:right;padding:9px 6px}#levels tr:last-child{background:#f2f84c;font-weight:700}</style><style>
 #conditions,#conditions .card{min-width:0}#conditions .card{container-type:inline-size}
 #levels tr:nth-child(7){background:#e7f4f1;font-weight:bold}
@@ -58,28 +58,28 @@ main{max-width:1320px}#leadinfo{display:flex;gap:8px 22px;flex-wrap:wrap;margin-
 #levels td:last-child{font-weight:bold}
 }
 @media print{.layout{display:block}#conditions .card{break-inside:auto;container-type:normal}#conditions tr{break-inside:avoid}}
-</style><div class="tablewrap"><table><thead><tr><th>Выполнение</th><th>К</th><th>Лиды</th><th>Сделки</th><th>Продажи</th><th>Итого</th></tr></thead><tbody id="levels"></tbody></table></div></div>
+</style><div class="tablewrap"><table><thead><tr><th>Выполнение</th><th>К базовый</th><th>К лидов</th><th>Лиды</th><th>Головы</th><th>Выручка</th><th>Итого</th></tr></thead><tbody id="levels"></tbody></table></div></div>
 <div class="card group" style="--tone:#343b45"><h2>01 / Оклад и общая премия</h2>
-<p><b>Оклад — 51 800 ₽ за полный месяц.</b> Он не зависит от количества лидов и объёма продаж.</p>
+<p><b>Оклад — 51 800 ₽ за полный месяц.</b> Он не зависит от количества лидов и выручки.</p>
 <h3>Премия в соответствии с Регламентом «Система начисления и распределения премий»</h3><p>Это ваша доля в фонде премий компании. Она начисляется сверх целевого дохода. Укажите её один раз в блоке 01 за расчётный месяц.</p><p> Компания ежемесячно направляет в этот фонд часть скорректированного валового дохода. Это деньги, которые остаются после отчислений в фонды валового дохода и маржи. Убыток уменьшает сумму, доступную для распределения в следующем месяце.</p>
 <h3>Как определяют вашу долю</h3><p>Отдел расчётов с персоналом перемножает пять коэффициентов. Они учитывают вашу должность, число подчинённых, стаж, изменение результатов по сравнению с предыдущим месяцем и долю отработанного времени. Получаются условные единицы. Чем больше у вас единиц относительно общей суммы по компании, тем больше ваша доля фонда.</p>
 <p><b>Пример.</b> Если у вас 5 единиц, а у всех сотрудников вместе 100, на вас приходится 5% фонда. Это доля до распределения налоговой части. В калькулятор внесите подтверждённое начисление до НДФЛ. Сумма «на руки» для этого поля не подходит.</p>
 <p>Право на премию возникает с даты постановки на пост. Начисление рассчитывают в течение трёх рабочих дней после окончания месяца. Выплата проходит вместе с зарплатой за этот месяц. Например, премию за март выплачивают в апреле. Особые условия при увольнении указаны в разделе 3 регламента № 009 от 13.07.2026.</p></div>
 <div class="card group" style="--tone:#287c75"><h2>02 / План по лидам</h2>
-<p>Лид — обращение потенциального клиента. Засчитывайте его один раз, когда продажи приняли запрос с подтверждённой потребностью, оценкой объёма, сроками и следующим шагом.</p>
-<h3>Премия за выполнение плана</h3><p>Разделите факт на план за месяц. При выполнении менее 50% премии за лиды нет. Умножьте ставку на К по шкале выше. При 120 лидах из 100 плановых К равен 1,2.</p>
+<p>Лид — обращение потенциального клиента. Засчитывайте его один раз, когда продажи приняли запрос с подтверждённой потребностью, оценкой объёма, сроками и следующим шагом.</p><p>Из принятых обращений вычитаются зарегистрированные реферальные лиды. Не вычитайте их повторно.</p>
+<h3>Премия за лиды</h3><p id="leadRule"></p>
 </div>
-<div class="card group" style="--tone:#a45b25"><h2>03 / План по сделкам</h2><p>Считайте уникальные договоры по лидам продвижения по дате заключения. Один подписанный договор даёт одну сделку независимо от количества платежей. Повторно тот же договор не учитывайте.</p>
-<p>Разделите число сделок за месяц на план сделок в штуках. Умножьте ставку на коэффициент по общей шкале. Если при том же количестве договоров вы привлекли больше лидов, премия за сделки сохранится.</p><p id="dealExample"></p></div>
-<div class="card group" style="--tone:#4568a6"><h2>04 / Бонус за продажи</h2><p>Сравните фактические продажи с планом в рублях за тот же месяц. Ниже 50% плана выплаты нет. При выполнении от 50% до 100% бонус начисляется пропорционально. С 100% вы получаете полную ставку, с 110% — надбавку 10%, со 120% — надбавку 20%.</p><p id="salesExample"></p></div>
+<div class="card group" style="--tone:#a45b25"><h2>03 / Головы по договорам</h2><p>Суммируйте головы по подписанным за месяц договорам по лидам продвижения. Учитывайте каждый объём один раз, даже если холдинг оформил несколько договоров с разными юридическими лицами.</p>
+<p>Разделите количество голов по договорам на план в головах. Умножьте ставку на коэффициент по базовой шкале.</p><p id="dealExample"></p></div>
+<div class="card group" style="--tone:#4568a6"><h2>04 / Выручка по актам</h2><p>Сравните выручку за оказанные услуги по подписанным клиентом актам с планом в рублях за тот же месяц. Ниже 50% плана выплаты нет. При выполнении от 50% до 100% бонус начисляется пропорционально. С 100% вы получаете полную ставку, с 110% — надбавку 10%, со 120% — надбавку 20%.</p><p id="salesExample"></p></div>
 <div class="card"><h2>Как проверить итог</h2><p id="payExample"></p><p>На вкладке расчёта нажмите «Показать пример», чтобы увидеть заполненный месяц. Сначала сохраните копию, если уже ввели свои данные.</p></div></section>
 </div><aside class="summary">
 <div class="card" style="margin-top:14px" id="details"></div><p id="warn" role="alert"></p>
 <div class="actions"><button id="demo" class="active">Показать пример</button><button id="save">Сохранить копию</button><button id="print">Печать</button><button id="reset">Сбросить</button></div><p class="hint" id="mode">Сохраните копию перед сменой месяца. Данные остаются в файле.</p><div class="card" id="target" style="margin-top:14px;padding:16px;background:#f5f6f7"></div></aside></div></main>
 <script>
-const $=id=>document.getElementById(id), inputs=[...document.querySelectorAll('input:not(#salaryview)')], ids=inputs.map(e=>e.id),fmt=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:2}),rub=n=>n==null?'—':fmt(n)+' ₽',rnd=x=>Math.round(x*100)/100
-const initial={period:'2026-12',salary:51800,general:0,bonus:37930,lrate:189648.5,arate:75859.5}
-for(const el of inputs)if(el.id!=='period'){el.type='number';el.min=0;el.max=1e12;el.step=['lp','lf','deals','dealPlan'].includes(el.id)?1:0.01;if(['lp','sp','dealPlan'].includes(el.id))el.min=el.step;}
+const $=id=>document.getElementById(id), inputs=[...document.querySelectorAll('input:not(#salaryview):not(#trial)')], ids=inputs.map(e=>e.id),fmt=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:2}),rub=n=>n==null?'—':fmt(n)+' ₽',rnd=x=>Math.round(x*100)/100
+const initial={period:'2027-01',salary:51800,general:0,bonus:37930,referrals:0,arate:75859.5}
+for(const el of inputs)if(el.id!=='period'){el.type='number';el.min=0;el.max=1e12;el.step=['lp','lf','referrals','deals','dealPlan'].includes(el.id)?1:0.01;if(['lp','sp','dealPlan'].includes(el.id))el.min=el.step;}
 function tab(id){for(let t of ['calc','conditions']){$(t).hidden=t!==id;$('tab-'+t).setAttribute('aria-selected',t===id)}}
 for(let t of ['calc','conditions'])$('tab-'+t).onclick=()=>tab(t)
 function update(){
@@ -101,31 +101,38 @@ function math(id,title,rate,f,amount){
 }
 const showPct=x=>x<.5&&x>=.49995?'<50%':x<1&&x>=.99995?'<100%':x<1.1&&x>=1.09995?'<110%':x<1.2&&x>=1.19995?'<120%':fmt(100*x)+'%'
 const share=x=>x<.5?'ниже порога':x>=1.2?'120% ставки':x>=1.1?'110% ставки':x>=1?'полная ставка':showPct(x)+' ставки'
-const k=ok('lf','lp')?factor(BigInt(v.lf),BigInt(v.lp)):null
+const trial=$('trial').checked
+const leadFactor=(n,d)=>!trial||n>=d?factor(n,d):10n*n>=9n*d?[3n,4n]:5n*n>=4n*d?[1n,2n]:[0n,1n]
+$('scaleNote').textContent=$('leadRule').textContent=trial?'Вариант для обсуждения. Ниже 80% выплаты нет, от 80% — 50% ставки, от 90% — 75%. Со 100% действует базовая шкала.':'Базовая шкала. Ниже 50% выплаты нет, от 50% до 100% — пропорционально выполнению. Со 100% платим полную ставку, со 110% — 110%, со 120% — 120%.'
+$('leadRate').textContent=rub(v.lrate)
+const eligible=ok('lf','referrals')&&v.lf>=v.referrals?v.lf-v.referrals:null
+const k=eligible!=null&&ok('lp')?leadFactor(BigInt(eligible),BigInt(v.lp)):null
 $('levels').innerHTML=[49,50,60,70,80,90,100,110,120].map(n=>{
 const exampleK=factor(BigInt(n),100n)
-const vals=['lrate','arate','bonus'].map(id=>mul(v[id],exampleK))
-return '<tr><td>'+n+'%</td><td>'+display(exampleK)+'</td>'+[...vals,vals.includes(null)?null:rnd(vals.reduce((a,b)=>a+b,0))].map(x=>'<td>'+(x==null?'—':fmt(x))+'</td>').join('')+'</tr>'}).join('')
+const lk=leadFactor(BigInt(n),100n)
+const vals=[mul(v.lrate,lk),mul(v.arate,exampleK),mul(v.bonus,exampleK)]
+return '<tr><td>'+n+'%</td><td>'+display(exampleK)+'</td><td>'+display(lk)+'</td>'+[...vals,vals.includes(null)?null:rnd(vals.reduce((a,b)=>a+b,0))].map(x=>'<td>'+(x==null?'—':fmt(x))+'</td>').join('')+'</tr>'}).join('')
 document.querySelectorAll('#levels tr').forEach(row=>Array.from(row.cells).forEach((cell,i)=>cell.dataset.title=$('levels').closest('table').tHead.rows[0].cells[i].textContent))
 const leads=mul(v.lrate,k)
 const salesK=ok('sf','sp')?factor(cents(v.sf),cents(v.sp)):null
 const sales=salesK?.[0]===0n&&$('bonus').value===''?0:mul(v.bonus,salesK)
 math('leadMath','Лиды',v.lrate,k,leads)
-math('saleMath','Продажи',v.bonus,salesK,sales)
+math('saleMath','Выручка',v.bonus,salesK,sales)
 const dealK=ok('dealPlan','deals')?factor(BigInt(v.deals),BigInt(v.dealPlan)):null
 const payout=mul(v.arate,dealK)
-math('dealMath','Сделки',v.arate,dealK,payout)
-$('dealInfo').textContent=dealK?'План · '+fmt(v.dealPlan)+'   /   Факт · '+fmt(v.deals)+'   /   Выполнение · '+showPct(v.deals/v.dealPlan):'Укажите план от одной сделки и фактическое количество заключённых договоров целым числом от нуля.'
-$('dealExample').textContent=ok('arate')?'Пример. При плане 20 договоров за 15 сделок вы получите '+rub(mul(v.arate,[3n,4n]))+', за 20 — '+rub(v.arate)+', за 24 и более — '+rub(mul(v.arate,[6n,5n]))+'.':'Проверьте ставку за сделки.'
+math('dealMath','Головы',v.arate,dealK,payout)
+$('dealInfo').textContent=dealK?'План, голов · '+fmt(v.dealPlan)+'   /   По договорам, голов · '+fmt(v.deals)+'   /   Выполнение · '+showPct(v.deals/v.dealPlan):'Введите план от одной головы и фактическое количество голов целым числом от нуля.'
+$('dealExample').textContent=ok('arate')?'Пример. При плане 20 голов за 15 голов вы получите '+rub(mul(v.arate,[3n,4n]))+', за 20 — '+rub(v.arate)+', за 24 и более — '+rub(mul(v.arate,[6n,5n]))+'.':'Проверьте ставку за головы по договорам.'
 
 
-const pct=k==null?'—':showPct(v.lf/v.lp)
-$('leadinfo').replaceChildren(...[['План',ok('lp')?fmt(v.lp):'—'],['Факт',ok('lf')?fmt(v.lf):'—'],['Выполнение',k?.[0]===0n?pct+' · ниже порога':pct]].map(([a,b])=>{let el=document.createElement('span'),bold=document.createElement('b');bold.textContent=b;el.append(a+' ',bold);return el}))
-$('salesinfo').textContent=ok('sp','sf')?(v.sf>=v.sp?'План выполнен':'До плана '+rub(v.sp-v.sf))+' · '+showPct(v.sf/v.sp)+' · '+share(v.sf/v.sp):'Введите план и факт продаж.'
-let rows=[['Оклад',v.salary],['Премия по регламенту',v.general],['Выполнение плана',leads],['План продаж',sales]]
-const groups=[rows.slice(0,2),[rows[2]],[["План по сделкам",payout]],[rows[3]]]
-const titles=['Оклад и премия','План по лидам','План по сделкам','План продаж'],tones=["#343b45","#287c75","#a45b25","#4568a6"]
-const captions=['По регламенту',k==null?'Количество за месяц':fmt(v.lf)+' из '+fmt(v.lp)+' · '+pct,dealK?fmt(v.deals)+' из '+fmt(v.dealPlan)+' шт.':'Договоры за месяц','Бонус за месяц']
+const pct=k==null?'—':trial&&[80,90].some(t=>100*eligible/v.lp<t&&100*eligible/v.lp>=t-.005)?'<'+Math.ceil(100*eligible/v.lp)+'%':showPct(eligible/v.lp)
+$('leadinfo').replaceChildren(...[['План',ok('lp')?fmt(v.lp):'—'],['К зачёту',eligible!=null?fmt(eligible):'—'],['Выполнение',k?.[0]===0n?pct+' · ниже порога':pct]].map(([a,b])=>{let el=document.createElement('span'),bold=document.createElement('b');bold.textContent=b;el.append(a+' ',bold);return el}))
+if(eligible==null)$('leadinfo').textContent='Введите целые числа от нуля. Реферальных лидов не может быть больше, чем принято всего.'
+$('salesinfo').textContent=ok('sp','sf')?(v.sf>=v.sp?'План выполнен':'До плана '+rub(v.sp-v.sf))+' · '+showPct(v.sf/v.sp)+' · '+share(v.sf/v.sp):'Введите план и выручку по актам.'
+let rows=[['Оклад',v.salary],['Премия по регламенту',v.general],['Выполнение плана',leads],['Выручка по актам',sales]]
+const groups=[rows.slice(0,2),[rows[2]],[["Головы по договорам",payout]],[rows[3]]]
+const titles=['Оклад и премия','План по лидам','Головы по договорам','Выручка по актам'],tones=["#343b45","#287c75","#a45b25","#4568a6"]
+const captions=['По регламенту',k==null?'Количество за месяц':fmt(eligible)+' из '+fmt(v.lp)+' · '+pct,dealK?fmt(v.deals)+' из '+fmt(v.dealPlan)+' голов':'Голов за месяц','Бонус за месяц']
 const sums=groups.map(g=>g.every(x=>x[1]!=null)?rnd(g.reduce((t,x)=>t+x[1],0)):null)
 const ready=p&&sums.every(n=>n!=null),total=ready?rnd(sums.reduce((a,b)=>a+b,0)):null
 const date=p?new Date(p+'-01T12:00:00').toLocaleDateString('ru',{month:'long',year:'numeric'}):'Укажите месяц'
@@ -136,8 +143,8 @@ return '<div class="part" style="--tone:'+tones[i]+'"><span>'+titles[i]+'</span>
 $('details').innerHTML='<h2>Начисления за '+date+'</h2>'+groups.map((g,i)=>!g.length?'':'<div class="breakdown" style="--tone:'+tones[i]+'"><strong>0'+(i+1)+' / '+titles[i]+'<b>'+rub(sums[i])+'</b></strong>'+(g.length>1?g.map(([a,b])=>'<div class="line">'+a+'<b>'+rub(b)+'</b></div>').join(''):'')+'</div>').join('')+'<div class="sumrow" aria-live="polite">Итого до НДФЛ<b>'+rub(total)+'</b></div>'
 $('saleRate').textContent=rub(v.bonus)
 const award=n=>rub(mul(v.bonus,factor(BigInt(n),100n)))
-$('factorExample').textContent=ok('bonus')?'При выполнении плана продаж на 80% коэффициент равен 0,8. Бонус составит '+rub(v.bonus)+' × 0,8 = '+award(80)+'.':'Для расчёта примеров укажите ставку продаж в блоке 04.'
-$('salesExample').textContent=ok('bonus')?'Пример при плане 2 000 000 ₽ и ставке '+rub(v.bonus)+'. При продажах на 990 000 ₽ премия равна нулю, на 1 000 000 ₽ — '+award(50)+', на 1 500 000 ₽ — '+award(75)+', на 2 000 000 ₽ — '+award(100)+', на 2 200 000 ₽ — '+award(110)+', на 2 400 000 ₽ — '+award(120)+'.':'Укажите ставку продаж в блоке 04.'
+$('factorExample').textContent=ok('bonus')?'При выполнении плана выручки на 80% коэффициент равен 0,8. Бонус составит '+rub(v.bonus)+' × 0,8 = '+award(80)+'.':'Для расчёта примеров укажите ставку за выручку в блоке 04.'
+$('salesExample').textContent=ok('bonus')?'Пример при плане 2 000 000 ₽ и ставке '+rub(v.bonus)+'. При выручке по актам 990 000 ₽ премия равна нулю, на 1 000 000 ₽ — '+award(50)+', на 1 500 000 ₽ — '+award(75)+', на 2 000 000 ₽ — '+award(100)+', на 2 200 000 ₽ — '+award(110)+', на 2 400 000 ₽ — '+award(120)+'.':'Укажите ставку за выручку в блоке 04.'
 const fixedPlan=ok('salary','lrate','arate')?rnd(v.salary+v.lrate+v.arate):null
 const month=fixedPlan!=null&&ok('bonus')?rnd(fixedPlan+v.bonus):null
 $('payExample').textContent=month!=null?'При выполнении всех трёх планов на 100% начисление за месяц составит '+rub(month)+' до НДФЛ. Премию по регламенту добавьте отдельно в блоке 01.':'Проверьте ставки.'
@@ -145,17 +152,18 @@ const tax=x=>Math.round(Math.min(x,2400000)*.13+Math.min(Math.max(0,x-2400000),2
 const annual=month==null?null:rnd(12*month)
 const net=annual==null?null:rnd((annual-tax(annual))/12)
 const list=(a,b)=>'<div class="line">'+a+'<b>'+rub(b)+'</b></div>'
-const parts=[['План по лидам',v.lrate],['План по сделкам',v.arate],['План продаж',v.bonus]]
+const parts=[['План по лидам',v.lrate],['Головы по договорам',v.arate],['Выручка по актам',v.bonus]]
 const pool=annual==null?null:annual/12-v.salary
 $('weights').innerHTML=parts.map(([name,sum],i)=>'<div class="line" style="padding-left:9px;border-left:4px solid '+tones[i+1]+'">'+name+'<b>'+rub(sum)+' · '+(pool>0?fmt(100*sum/pool)+'%':'—')+'</b></div>').join('')+list('Всего за месяц в среднем',pool)
-$('target').innerHTML='<h3>При выполнении всех планов на 100%</h3><div style="padding:12px;background:#f2f84c;border-radius:8px"><b style="font-size:22px" id="net">'+rub(net)+'</b><br>на руки в среднем за месяц</div><p><b>+ Премия по регламенту</b><br>Начисляется сверх этой суммы. Размер зависит от итогов месяца.</p><h3>В среднем до НДФЛ, ₽ в месяц</h3>'+list('Оклад',v.salary)+list('План по лидам',v.lrate)+list('План продаж',v.bonus)+list('План по сделкам',v.arate)+list('Всего до НДФЛ',annual==null?null:annual/12)+'<h3 style="margin-top:16px">Прогноз за год</h3>'+list('За год до НДФЛ',annual)+list('НДФЛ за год',annual==null?null:tax(annual))+list('За год на руки',annual==null?null:annual-tax(annual))+'<p class="hint">Прогноз при выполнении плана все 12 месяцев. Премия по регламенту входит в фактическое начисление, в прогнозе она не учтена. Для резидента РФ по обычной шкале НДФЛ 2026 года без вычетов и других доходов. Сумма каждой выплаты зависит от накопленного дохода. <a href="https://www.nalog.gov.ru/rn64/news/activities_fts/16639359/">ФНС России</a> · 21.12.2026</p>'
+$('target').innerHTML='<h3>При выполнении всех планов на 100%</h3><div style="padding:12px;background:#f2f84c;border-radius:8px"><b style="font-size:22px" id="net">'+rub(net)+'</b><br>на руки в среднем за месяц</div><p><b>+ Премия по регламенту</b><br>Начисляется сверх этой суммы. Размер зависит от итогов месяца.</p><h3>В среднем до НДФЛ, ₽ в месяц</h3>'+list('Оклад',v.salary)+list('План по лидам',v.lrate)+list('Выручка по актам',v.bonus)+list('Головы по договорам',v.arate)+list('Всего до НДФЛ',annual==null?null:annual/12)+'<h3 style="margin-top:16px">Прогноз за год</h3>'+list('За год до НДФЛ',annual)+list('НДФЛ за год',annual==null?null:tax(annual))+list('За год на руки',annual==null?null:annual-tax(annual))+'<p class="hint">Прогноз при выполнении плана все 12 месяцев. Премия по регламенту входит в фактическое начисление, в прогнозе она не учтена. Для резидента РФ по обычной шкале НДФЛ 2026 года без вычетов и других доходов. Сумма каждой выплаты зависит от накопленного дохода. <a href="https://www.nalog.gov.ru/rn64/news/activities_fts/16639359/">ФНС России</a> · 21.12.2026</p>'
 
 }
-function fill(data){for(let el of inputs)el.value=data[el.id]??'';tab('calc');update()}
-$('demo').onclick=()=>{if(inputs.some(el=>el.value!==String(initial[el.id]??''))&&!confirm('Заменить введённые данные примером?'))return;fill({...initial,lp:100,lf:100,sp:2000000,sf:2000000,bonus:37930,deals:20,dealPlan:20});$('mode').textContent='Учебный пример. Премия по регламенту в примере равна нулю.'}
+$('trial').onchange=()=>update()
+function fill(data){$('trial').checked=false;for(let el of inputs)el.value=data[el.id]??'';tab('calc');update()}
+$('demo').onclick=()=>{if(($('trial').checked||inputs.some(el=>el.value!==String(initial[el.id]??'')))&&!confirm('Заменить введённые данные примером?'))return;fill({...initial,lrate:20000,lp:100,lf:100,sp:2000000,sf:2000000,bonus:37930,deals:20,dealPlan:20});$('mode').textContent='Учебный пример. Ставка за лиды 20 000 ₽ условная. Премия по регламенту в примере равна нулю.'}
 $('reset').onclick=()=>{if(confirm('Очистить расчёт и восстановить исходные ставки?')){fill(initial);$('mode').textContent='Новый расчёт'}}
 for(let el of inputs)el.oninput=()=>{update();$('mode').textContent='Черновик. Сохраните копию перед сменой месяца.'}
 $('print').onclick=()=>window.print()
-$('save').onclick=()=>{let c=document.documentElement.cloneNode(true);for(let e of c.querySelectorAll('input'))e.setAttribute('value',$(e.id).value);let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>'+c.outerHTML],{type:'text/html;charset=utf-8'}));a.download='РОМ-'+$('period').value+'.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+$('save').onclick=()=>{let c=document.documentElement.cloneNode(true);for(let e of c.querySelectorAll('input'))e.setAttribute('value',$(e.id).value);c.querySelector('#trial').toggleAttribute('checked',$('trial').checked);let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>'+c.outerHTML],{type:'text/html;charset=utf-8'}));a.download='РОМ-'+$('period').value+'.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 update()
 </script></html>
